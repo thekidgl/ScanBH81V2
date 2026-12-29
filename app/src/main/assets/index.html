@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ScanBH81V2 - Quy đổi VN-2000 sang Google Maps</title>
+    <title>ScanBH81V3 - Quy đổi VN-2000 sang Google Maps</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -193,7 +193,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">
-                        ScanBH81V2 <span id="parcelTitleBadge" class="text-slate-400 font-medium">• Chưa quét</span>
+                        ScanBH81V3 <span id="parcelTitleBadge" class="text-slate-400 font-medium">• Chưa quét</span>
                     </h1>
                     <p class="text-[11px] text-slate-500 truncate">
                         QĐ 05/2007/QĐ-BTNMT • 63 tỉnh cũ &amp; 34 tỉnh mới (2025)
@@ -3181,10 +3181,10 @@ QUY TẮC BẮT BUỘC:
     - Với bảng đôi in so le nằm giữa 2 hàng đỉnh (VD giữa 1 và 2 là 23,16; giữa 17 và 18 là 24,48; dòng 18 cuối bảng trái không có số bên dưới): cạnh nằm giữa đỉnh i và đỉnh i+1 thuộc về đỉnh i (hàng phía trên). Hàng nào không có cạnh phía dưới (như dòng cuối bảng trái, dòng cuối bảng phải) thì để docLen = 0.
 4. Đặt "isDoubleTable": true chỉ khi ảnh có từ 2 bảng tọa độ đặt song song trở lên. Nếu thấy số thửa rõ ràng (VD: "564") thì ghi parcelName là "Thửa 564", không thấy thì ghi "Thửa mới".`;
 
-            const apiKey = "";
+            const WORKER_PROXY_URL = "https://scanbh81-proxy.thekidgl.workers.dev/";
             const modelCandidates = [
-                'gemini-3-flash-preview',
-                'gemini-2.5-flash-preview-09-2025'
+                'gemini-2.5-flash-preview-09-2025',
+                'gemini-3-flash-preview'
             ];
 
             const payload = {
@@ -3236,15 +3236,14 @@ QUY TẮC BẮT BUỘC:
 
             for (let mIdx = 0; mIdx < modelCandidates.length; mIdx++) {
                 const modelName = modelCandidates[mIdx];
-                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
                 try {
                     if (mIdx > 0) {
                         updateProgress(52, `Đang thử mô hình AI dự phòng (${modelName})...`);
                     }
-                    const resp = await fetchWithRetry(endpoint, {
+                    const resp = await fetchWithRetry(WORKER_PROXY_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
+                        body: JSON.stringify({ model: modelName, payload })
                     }, 2);
                     json = await resp.json();
                     usedModel = modelName;
