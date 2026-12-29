@@ -562,11 +562,11 @@
 
                     <!-- Khung chụp ảnh trực tiếp bằng Camera -->
                     <div id="cameraContainer" class="hidden flex flex-col gap-2.5">
-                        <div id="cameraLiveView" class="relative bg-slate-950 rounded-2xl overflow-hidden border border-slate-300 flex items-center justify-center min-h-[340px] sm:min-h-[400px] max-h-[520px]">
-                            <video id="cameraVideo" autoplay playsinline muted class="w-full h-full min-h-[340px] sm:min-h-[400px] max-h-[520px] object-cover"></video>
+                        <div id="cameraLiveView" class="relative bg-slate-950 rounded-2xl overflow-hidden border border-slate-300 flex items-center justify-center h-[300px] sm:h-[380px] shrink-0">
+                            <video id="cameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
 
-                            <div id="cameraGuideOverlay" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-5 pt-10 pb-24">
-                                <div class="w-full max-w-[90%] h-[78%] border-2 border-dashed border-amber-400/90 rounded-xl shadow-[0_0_0_9999px_rgba(15,23,42,0.38)] flex items-end justify-center pb-2">
+                            <div id="cameraGuideOverlay" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 pt-12 pb-4">
+                                <div class="w-full max-w-[92%] h-[82%] border-2 border-dashed border-amber-400/90 rounded-xl shadow-[0_0_0_9999px_rgba(15,23,42,0.38)] flex items-end justify-center pb-2">
                                     <span class="bg-slate-900/80 text-amber-300 text-[11px] font-semibold px-2.5 py-1 rounded-full">
                                         Căn bảng liệt kê tọa độ vào khung này
                                     </span>
@@ -588,23 +588,6 @@
                                 </button>
                             </div>
 
-                            <div class="absolute bottom-0 inset-x-0 pb-4 pt-6 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent flex items-center justify-around px-4 z-10">
-                                <button type="button" onclick="triggerNativeCamera()" title="Mở app Camera gốc của điện thoại"
-                                        class="px-3 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white text-[11px] font-semibold border border-white/20 backdrop-blur-sm whitespace-nowrap transition-colors">
-                                    Camera máy
-                                </button>
-
-                                <button type="button" onclick="captureFromCamera()" aria-label="Chụp ảnh bảng tọa độ"
-                                        class="group w-[72px] h-[72px] rounded-full border-4 border-white bg-white/25 hover:bg-white/40 active:scale-95 flex items-center justify-center shadow-lg transition-all">
-                                    <span class="w-[54px] h-[54px] rounded-full bg-white group-hover:bg-slate-100 block transition-colors"></span>
-                                </button>
-
-                                <button type="button" onclick="document.getElementById('imageFileInput').click()" title="Chọn ảnh có sẵn từ máy"
-                                        class="px-3 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white text-[11px] font-semibold border border-white/20 backdrop-blur-sm whitespace-nowrap transition-colors">
-                                    Thư viện
-                                </button>
-                            </div>
-
                             <div id="cameraErrorBox" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-5 text-center gap-3 z-20">
                                 <svg class="w-10 h-10 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
@@ -623,6 +606,25 @@
                                     </button>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Thanh nút chụp ảnh đặt ngay dưới khung camera (tránh bị video che trên WebView/APK) -->
+                        <div id="cameraControlsBar" class="bg-slate-900 rounded-xl px-2.5 sm:px-3 py-3 border border-slate-700 flex items-center justify-around gap-2 shrink-0">
+                            <button type="button" onclick="triggerNativeCamera()" title="Mở app Camera gốc của điện thoại"
+                                    class="px-2.5 sm:px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] sm:text-xs font-semibold border border-slate-600 whitespace-nowrap transition-colors">
+                                Camera máy
+                            </button>
+
+                            <button type="button" onclick="captureFromCamera()" aria-label="Chụp ảnh bảng tọa độ"
+                                    class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs sm:text-sm font-bold border-2 border-white shadow-md whitespace-nowrap transition-all">
+                                <span class="w-4 h-4 rounded-full bg-white inline-block shrink-0"></span>
+                                <span>Chụp ảnh</span>
+                            </button>
+
+                            <button type="button" onclick="document.getElementById('imageFileInput').click()" title="Chọn ảnh có sẵn từ máy"
+                                    class="px-2.5 sm:px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] sm:text-xs font-semibold border border-slate-600 whitespace-nowrap transition-colors">
+                                Thư viện
+                            </button>
                         </div>
 
                         <div id="cameraPreviewOverlay" class="hidden flex flex-col gap-2.5">
@@ -2118,6 +2120,7 @@
             const editorBox = document.getElementById('imageEditorContainer');
             const camBox = document.getElementById('cameraContainer');
             const liveView = document.getElementById('cameraLiveView');
+            const controlsBar = document.getElementById('cameraControlsBar');
             const previewOverlay = document.getElementById('cameraPreviewOverlay');
             const errBox = document.getElementById('cameraErrorBox');
             const errMsg = document.getElementById('cameraErrorMsg');
@@ -2129,6 +2132,7 @@
             editorBox.classList.add('hidden');
             camBox.classList.remove('hidden');
             if (liveView) liveView.classList.remove('hidden');
+            if (controlsBar) controlsBar.classList.remove('hidden');
             if (previewOverlay) previewOverlay.classList.add('hidden');
             errBox.classList.add('hidden');
             torchBtn.classList.add('hidden');
@@ -2137,6 +2141,7 @@
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 errMsg.textContent = "Thiết bị hoặc trình duyệt không hỗ trợ mở camera trực tiếp. Hãy nhấn 'Mở Camera thiết bị' bên dưới để chụp và quét.";
                 errBox.classList.remove('hidden');
+                if (controlsBar) controlsBar.classList.add('hidden');
                 return;
             }
 
@@ -2161,6 +2166,7 @@
                 console.warn("Không thể mở camera trực tiếp:", err);
                 errMsg.textContent = "Không thể mở camera trực tiếp (chưa cấp quyền hoặc bị hạn chế). Bạn hãy nhấn 'Mở Camera thiết bị' để chụp bằng camera máy.";
                 errBox.classList.remove('hidden');
+                if (controlsBar) controlsBar.classList.add('hidden');
             }
         }
 
@@ -2199,8 +2205,10 @@
             pendingCameraPreviewDataUrl = null;
             document.getElementById('cameraContainer').classList.add('hidden');
             const liveView = document.getElementById('cameraLiveView');
+            const controlsBar = document.getElementById('cameraControlsBar');
             const previewOverlay = document.getElementById('cameraPreviewOverlay');
             if (liveView) liveView.classList.remove('hidden');
+            if (controlsBar) controlsBar.classList.remove('hidden');
             if (previewOverlay) previewOverlay.classList.add('hidden');
             if (loadedImg) document.getElementById('imageEditorContainer').classList.remove('hidden');
             else document.getElementById('dropZone').classList.remove('hidden');
@@ -2213,6 +2221,7 @@
             document.getElementById('imageEditorContainer')?.classList.add('hidden');
             document.getElementById('cameraContainer')?.classList.remove('hidden');
             document.getElementById('cameraLiveView')?.classList.add('hidden');
+            document.getElementById('cameraControlsBar')?.classList.add('hidden');
             const previewImg = document.getElementById('cameraPreviewImage');
             if (previewImg) previewImg.src = dataUrl;
             document.getElementById('cameraPreviewOverlay')?.classList.remove('hidden');
@@ -2227,6 +2236,7 @@
             pendingCameraPreviewDataUrl = null;
             document.getElementById('cameraPreviewOverlay')?.classList.add('hidden');
             document.getElementById('cameraLiveView')?.classList.remove('hidden');
+            document.getElementById('cameraControlsBar')?.classList.remove('hidden');
             document.getElementById('cameraContainer')?.classList.add('hidden');
             loadImageFromDataUrl(dataUrl, true);
         }
