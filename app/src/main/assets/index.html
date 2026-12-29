@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>ScanBH81V3 - Quy đổi VN-2000 sang Google Maps</title>
+    <!-- Tránh gửi referrer gây chặn tải mảnh bản đồ Google trên WebView/APK -->
+    <meta name="referrer" content="no-referrer">
+    <title>ScanBH81V4 - Xem tọa độ đất - BDS Biển Hồ 81</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -13,8 +15,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Leaflet CSS for interactive map display on Google Maps tiles -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <!-- Leaflet CSS (bỏ crossorigin để tránh lỗi CORS/WebView trên APK) -->
+    <link id="leafletCss" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
 
     <!-- Tesseract.js OCR chạy trực tiếp trên trình duyệt (kèm CDN dự phòng unpkg) -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer
@@ -26,15 +28,18 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Đảm bảo bản đồ hiển thị mượt và không bị tràn */
+        /* Đảm bảo bản đồ luôn có chiều cao thực, không bị sụp 0px trên mobile & WebView */
         #map {
+            position: absolute !important;
+            inset: 0;
             width: 100%;
             height: 100%;
-            min-height: 420px;
+            min-height: 0;
             z-index: 1;
+            background: #e2e8f0;
         }
 
-        /* Chế độ xem bản đồ toàn màn hình (hoạt động ổn định cả trong Chrome di động & iframe) */
+        /* Chế độ xem bản đồ toàn màn hình (ổn định cả trên Chrome di động & iframe) */
         .map-fullscreen-active {
             position: fixed !important;
             inset: 0 !important;
@@ -49,8 +54,9 @@
         }
 
         .map-fullscreen-active #mapWrapper {
+            flex: 1 1 auto !important;
+            height: auto !important;
             min-height: 0 !important;
-            height: 100% !important;
         }
 
         .map-fullscreen-active #map {
@@ -64,7 +70,11 @@
 
         /* Vùng đệm đáy an toàn tránh bị thanh công cụ Chrome di động che khuất nút */
         .mobile-safe-main {
-            padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+            padding-bottom: 1rem;
+        }
+
+        .mobile-safe-footer {
+            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
         }
 
         .mobile-safe-modal-footer {
@@ -73,7 +83,10 @@
 
         @media (min-width: 1024px) {
             .mobile-safe-main {
-                padding-bottom: 2rem;
+                padding-bottom: 1.5rem;
+            }
+            .mobile-safe-footer {
+                padding-bottom: 0.75rem;
             }
         }
 
@@ -166,7 +179,7 @@
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-[100dvh] flex flex-col">
 
-    <!-- Thông báo Toast (thay thế hoàn toàn cho alert, nâng cao trên mobile tránh thanh điều hướng) -->
+    <!-- Thông báo Toast (thay thế hoàn toàn cho alert) -->
     <div id="toast" class="fixed bottom-20 sm:bottom-5 right-4 left-4 sm:left-auto z-[9999] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex justify-center sm:justify-end">
         <div id="toastInner" class="bg-slate-900 text-white px-4 py-2.5 rounded-lg flex items-center gap-2.5 text-xs sm:text-sm font-medium border border-slate-700 max-w-md pointer-events-none">
             <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -180,10 +193,15 @@
         </div>
     </div>
 
-    <!-- Thanh tiêu đề & bộ chọn hệ chiếu dạng phẳng (không dính trên mobile để mở rộng diện tích xem bản đồ) -->
+    <!-- Thanh tiêu đề & bộ chọn hệ chiếu dạng phẳng -->
     <header class="bg-white border-b border-slate-200 lg:sticky lg:top-0 z-[1100]">
+        <!-- Dải tiêu đề thương hiệu đặt ngay phía trên phần chọn tỉnh thành -->
+        <div class="bg-blue-700 text-white text-center px-3 py-1.5 text-xs sm:text-sm font-bold tracking-wide">
+            Xem tọa độ đất - BDS Biển Hồ 81
+        </div>
+
         <div class="max-w-[1600px] mx-auto px-3 sm:px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-            <!-- Logo & Tiêu đề phẳng -->
+            <!-- Logo & Tiêu đề phiên bản -->
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -193,7 +211,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight truncate">
-                        ScanBH81V3 <span id="parcelTitleBadge" class="text-slate-400 font-medium">• Chưa quét</span>
+                        ScanBH81V4 <span id="parcelTitleBadge" class="text-slate-400 font-medium">• Chưa quét</span>
                     </h1>
                     <p class="text-[11px] text-slate-500 truncate">
                         QĐ 05/2007/QĐ-BTNMT • 63 tỉnh cũ &amp; 34 tỉnh mới (2025)
@@ -201,7 +219,7 @@
                 </div>
             </div>
 
-            <!-- Bộ chọn Kinh tuyến trục, Múi chiếu & Nút hành động dạng phẳng gọn gàng -->
+            <!-- Bộ chọn Kinh tuyến trục, Múi chiếu & Nút hành động -->
             <div class="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center gap-2">
                 <!-- Hàng 1 trên mobile: Chọn tỉnh + Múi chiếu -->
                 <div class="flex items-center gap-1.5 w-full sm:w-auto">
@@ -218,11 +236,10 @@
                             </svg>
                         </button>
 
-                        <!-- Bảng xổ xuống chọn tỉnh thành dạng phẳng -->
+                        <!-- Bảng xổ xuống chọn tỉnh thành -->
                         <div id="provinceDropdownPanel"
                              class="hidden absolute left-0 sm:right-0 sm:left-auto mt-1.5 w-[310px] max-w-[calc(100vw-24px)] bg-white rounded-xl border border-slate-300 shadow-lg z-50 overflow-hidden">
                             <div class="p-2.5 border-b border-slate-200 space-y-2 bg-slate-50">
-                                <!-- Ô tìm kiếm tỉnh thành -->
                                 <div class="relative">
                                     <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -232,7 +249,6 @@
                                            class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
                                 </div>
 
-                                <!-- Bộ lọc nhóm tỉnh thành -->
                                 <div class="grid grid-cols-3 gap-1 bg-slate-200/70 p-0.5 rounded-lg text-[11px] font-semibold">
                                     <button type="button" id="tabProv63" onclick="setProvinceTab('63')"
                                             class="py-1 px-1.5 rounded-md bg-white text-blue-700 transition-colors">
@@ -249,12 +265,8 @@
                                 </div>
                             </div>
 
-                            <!-- Danh sách tỉnh thành cuộn được -->
-                            <div id="provinceListContainer" class="max-h-60 overflow-y-auto divide-y divide-slate-100">
-                                <!-- Được nạp tự động bằng JS -->
-                            </div>
+                            <div id="provinceListContainer" class="max-h-60 overflow-y-auto divide-y divide-slate-100"></div>
 
-                            <!-- Nhập kinh tuyến trục tùy chỉnh -->
                             <div class="p-2.5 bg-slate-50 border-t border-slate-200 flex items-center gap-1.5">
                                 <span class="text-[11px] font-semibold text-slate-600 whitespace-nowrap">Tùy chỉnh (°):</span>
                                 <input id="customMeridianInput" type="number" step="0.25" min="100" max="118" placeholder="VD: 108.5"
@@ -276,7 +288,7 @@
                     </div>
                 </div>
 
-                <!-- Hàng 2 trên mobile: 2 nút quét chia đôi 50/50 rõ chữ + nút Mở Google Maps toàn chiều ngang -->
+                <!-- Hàng 2 trên mobile: 2 nút quét + nút Mở Google Maps -->
                 <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
                     <button type="button" onclick="openImportModal()"
                             class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold whitespace-nowrap transition-colors">
@@ -307,14 +319,13 @@
         </div>
     </header>
 
-    <!-- Nội dung chính: Bố cục 2 cột trên Desktop, xếp dọc trên Mobile kèm khoảng đệm đáy an toàn -->
+    <!-- Nội dung chính: Bố cục 2 cột trên Desktop, xếp dọc trên Mobile -->
     <main class="flex-1 max-w-[1600px] w-full mx-auto p-2.5 sm:p-4 mobile-safe-main grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
 
         <!-- CỘT TRÁI (7/12): BẢN ĐỒ NỀN GOOGLE MAPS (HỖ TRỢ TOÀN MÀN HÌNH) -->
         <section id="mapSection" class="lg:col-span-7 flex flex-col bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <!-- Thanh công cụ bản đồ dạng phẳng -->
+            <!-- Thanh công cụ bản đồ -->
             <div class="px-2.5 sm:px-3 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <!-- Chọn lớp nền bản đồ -->
                 <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 gap-0.5">
                     <button id="btnLayerHybrid" onclick="setBaseLayer('hybrid')"
                             class="layer-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-white text-blue-700">
@@ -330,7 +341,6 @@
                     </button>
                 </div>
 
-                <!-- Các nút tiện ích bản đồ & nút Toàn màn hình -->
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <button type="button" onclick="fitParcelBounds()" title="Đưa bản đồ về giữa thửa đất"
                             class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
@@ -357,11 +367,21 @@
                 </div>
             </div>
 
-            <!-- Vùng hiển thị bản đồ -->
-            <div id="mapWrapper" class="relative flex-1 min-h-[420px] lg:min-h-[600px]">
+            <!-- Vùng hiển thị bản đồ có chiều cao thực rõ ràng trên mọi kích thước màn hình -->
+            <div id="mapWrapper" class="relative h-[440px] sm:h-[500px] lg:h-auto lg:flex-1 lg:min-h-[600px] bg-slate-200">
                 <div id="map"></div>
 
-                <!-- Thẻ thông tin tâm thửa dạng phẳng gọn góc dưới trái (ẩn khi chưa có dữ liệu tọa độ) -->
+                <!-- Thông báo dự phòng chỉ hiện khi không tải được thư viện Leaflet từ tất cả CDN -->
+                <div id="mapErrorOverlay" class="hidden absolute inset-0 z-[500] bg-slate-100/95 flex flex-col items-center justify-center p-6 text-center gap-3">
+                    <div class="text-sm font-bold text-slate-800">Không tải được thư viện bản đồ</div>
+                    <div class="text-xs text-slate-600 max-w-xs">Vui lòng kiểm tra kết nối Internet rồi bấm nút thử lại bên dưới.</div>
+                    <button type="button" onclick="retryLoadMapLibrary()"
+                            class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors">
+                        Tải lại bản đồ
+                    </button>
+                </div>
+
+                <!-- Thẻ thông tin tâm thửa góc dưới trái -->
                 <div id="centroidCard" class="hidden absolute bottom-3 left-3 z-[400] bg-white/95 border border-slate-200 rounded-lg px-2.5 py-1.5 max-w-[calc(100%-24px)]">
                     <div id="centroidTitle" class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Tâm thửa đất (Google Maps)</div>
                     <div class="flex items-center gap-1.5 mt-0.5">
@@ -379,7 +399,7 @@
         <!-- CỘT PHẢI (5/12): BẢNG TỌA ĐỘ QUY ĐỔI & CÔNG CỤ -->
         <section class="lg:col-span-5 flex flex-col gap-3">
 
-            <!-- Các thẻ thống kê nhanh dạng phẳng -->
+            <!-- Các thẻ thống kê nhanh -->
             <div class="grid grid-cols-3 gap-2">
                 <div class="bg-white rounded-xl border border-slate-200 p-2.5 sm:p-3">
                     <div class="text-[10px] font-semibold text-slate-500 uppercase">Diện tích tính</div>
@@ -395,7 +415,7 @@
                 </div>
             </div>
 
-            <!-- Thẻ bảng tọa độ chi tiết dạng phẳng -->
+            <!-- Thẻ bảng tọa độ chi tiết -->
             <div class="bg-white rounded-xl border border-slate-200 overflow-hidden flex-1 flex flex-col">
                 <div class="px-3 sm:px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-sm font-bold text-slate-900">Bảng tọa độ quy đổi</h2>
@@ -441,13 +461,11 @@
                                 <th class="py-2.5 px-2.5 text-center">Thao tác</th>
                             </tr>
                         </thead>
-                        <tbody id="coordsTableBody" class="divide-y divide-slate-100 text-xs">
-                            <!-- Các hàng dữ liệu được tạo tự động bằng JS -->
-                        </tbody>
+                        <tbody id="coordsTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
                     </table>
                 </div>
 
-                <!-- Ghi chú kỹ thuật & kiểm tra sai số -->
+                <!-- Ghi chú kỹ thuật -->
                 <div id="techNoteBox" class="px-4 py-3 bg-amber-50/70 border-t border-amber-200/80 text-xs text-amber-900 space-y-1.5">
                     <div class="font-semibold flex items-center gap-1.5">
                         <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -467,6 +485,23 @@
             </div>
         </section>
     </main>
+
+    <!-- Chân trang liên hệ cuối trang -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-[1600px] mx-auto px-4 pt-3 mobile-safe-footer flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-slate-700">
+            <a href="tel:0888887781" class="text-blue-700 hover:text-blue-800 hover:underline transition-colors">
+                Call _ Zalo 08.8888.7781
+            </a>
+            <button type="button" onclick="copyText('0888887781', 'Đã sao chép số điện thoại 08.8888.7781!')"
+                    class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-medium transition-colors">
+                Copy số
+            </button>
+            <a href="https://zalo.me/0888887781" target="_blank" rel="noopener noreferrer"
+               class="px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[11px] font-medium transition-colors">
+                Mở Zalo
+            </a>
+        </div>
+    </footer>
 
     <!-- MODAL NHẬP ẢNH BẢNG LIỆT KÊ TỌA ĐỘ & QUÉT OCR -->
     <div id="importModal" class="fixed inset-0 z-[2000] hidden bg-slate-900/60 flex items-center justify-center p-2 sm:p-4">
@@ -496,11 +531,9 @@
             <div class="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
                 <!-- Cột trái (7/12): Tải ảnh, xem trước & khoanh vùng OCR -->
                 <div class="lg:col-span-7 flex flex-col gap-3">
-                    <!-- Input chọn ảnh & input mở camera gốc điện thoại đặt ngoài dropZone -->
                     <input id="imageFileInput" type="file" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)">
                     <input id="cameraFileInput" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleCameraFileSelect(event)">
 
-                    <!-- Vùng chọn file / chụp ảnh / kéo thả dạng phẳng -->
                     <div id="dropZone"
                          class="border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50 rounded-xl p-5 text-center transition-colors">
                         <svg class="w-9 h-9 text-emerald-600 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -527,13 +560,11 @@
                         </div>
                     </div>
 
-                    <!-- Khung chụp ảnh trực tiếp bằng Camera (Live Viewfinder) & Xem trước ảnh vừa chụp -->
+                    <!-- Khung chụp ảnh trực tiếp bằng Camera -->
                     <div id="cameraContainer" class="hidden flex flex-col gap-2.5">
-                        <!-- Khung ngắm Camera trực tiếp -->
                         <div id="cameraLiveView" class="relative bg-slate-950 rounded-2xl overflow-hidden border border-slate-300 flex items-center justify-center min-h-[340px] sm:min-h-[400px] max-h-[520px]">
                             <video id="cameraVideo" autoplay playsinline muted class="w-full h-full min-h-[340px] sm:min-h-[400px] max-h-[520px] object-cover"></video>
 
-                            <!-- Khung hướng dẫn căn bảng tọa độ sổ đỏ -->
                             <div id="cameraGuideOverlay" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-5 pt-10 pb-24">
                                 <div class="w-full max-w-[90%] h-[78%] border-2 border-dashed border-amber-400/90 rounded-xl shadow-[0_0_0_9999px_rgba(15,23,42,0.38)] flex items-end justify-center pb-2">
                                     <span class="bg-slate-900/80 text-amber-300 text-[11px] font-semibold px-2.5 py-1 rounded-full">
@@ -542,7 +573,6 @@
                                 </div>
                             </div>
 
-                            <!-- Nút điều khiển nhanh góc trên camera -->
                             <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 z-10">
                                 <button id="btnCameraTorch" type="button" onclick="toggleCameraTorch()" title="Bật/tắt đèn Flash"
                                         class="hidden px-2.5 py-1.5 rounded-lg bg-slate-900/75 hover:bg-slate-900 text-amber-300 text-xs font-semibold backdrop-blur-sm border border-white/15">
@@ -558,7 +588,6 @@
                                 </button>
                             </div>
 
-                            <!-- Thanh nút chụp hình tròn lớn ở chính giữa phía dưới -->
                             <div class="absolute bottom-0 inset-x-0 pb-4 pt-6 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent flex items-center justify-around px-4 z-10">
                                 <button type="button" onclick="triggerNativeCamera()" title="Mở app Camera gốc của điện thoại"
                                         class="px-3 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white text-[11px] font-semibold border border-white/20 backdrop-blur-sm whitespace-nowrap transition-colors">
@@ -576,7 +605,6 @@
                                 </button>
                             </div>
 
-                            <!-- Thông báo dự phòng nếu trình duyệt hoặc iframe không cho mở camera trực tiếp -->
                             <div id="cameraErrorBox" class="hidden absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center p-5 text-center gap-3 z-20">
                                 <svg class="w-10 h-10 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
@@ -597,7 +625,6 @@
                             </div>
                         </div>
 
-                        <!-- Chế độ xem trước ảnh vừa chụp với 2 tùy chọn: Quét ảnh hoặc Chụp lại -->
                         <div id="cameraPreviewOverlay" class="hidden flex flex-col gap-2.5">
                             <div class="relative bg-slate-950 rounded-2xl overflow-hidden border border-slate-300 flex items-center justify-center min-h-[300px] max-h-[480px]">
                                 <img id="cameraPreviewImage" src="" alt="Xem trước ảnh vừa chụp" class="max-w-full max-h-[480px] object-contain" />
@@ -618,7 +645,7 @@
                         </div>
                     </div>
 
-                    <!-- Khung xem ảnh & khoanh vùng cắt (hiện khi đã nạp ảnh) -->
+                    <!-- Khung xem ảnh & khoanh vùng cắt -->
                     <div id="imageEditorContainer" class="hidden flex flex-col gap-2.5">
                         <div class="flex flex-col gap-2 bg-slate-100 rounded-xl p-2.5 border border-slate-200">
                             <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5">
@@ -654,7 +681,6 @@
                                 </label>
                             </div>
 
-                            <!-- Tùy chỉnh bộ lọc tách chữ số khỏi nền phôi & khung bảng sổ đỏ -->
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80 text-xs">
                                 <div class="flex flex-wrap items-center gap-3">
                                     <label class="inline-flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer select-none">
@@ -684,12 +710,10 @@
                             </div>
                         </div>
 
-                        <!-- Vùng canvas hiển thị ảnh + kéo chuột/tay để khoanh bảng tọa độ -->
                         <div class="relative bg-slate-900 rounded-2xl overflow-hidden border border-slate-300 flex items-center justify-center min-h-[240px] max-h-[420px]">
                             <canvas id="cropCanvas"></canvas>
                         </div>
 
-                        <!-- Chọn chế độ quét & nút Quét chính -->
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2.5">
                             <div class="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-1 text-xs font-semibold">
                                 <button id="ocrModeAiBtn" type="button" onclick="setOcrEngineMode('gemini')"
@@ -714,7 +738,6 @@
                             </p>
                         </div>
 
-                        <!-- Thanh tiến trình OCR -->
                         <div id="ocrProgressBox" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-1.5">
                             <div class="flex items-center justify-between text-xs font-semibold text-blue-800">
                                 <span id="ocrStatusText">Đang khởi tạo bộ nhận diện chữ số...</span>
@@ -727,7 +750,6 @@
                         </div>
                     </div>
 
-                    <!-- Mục phụ: Dán nhanh văn bản tọa độ -->
                     <details class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs">
                         <summary class="font-semibold text-slate-700 cursor-pointer select-none">
                             Hoặc dán nhanh danh sách tọa độ văn bản (từ Zalo / Excel / Notepad)
@@ -744,7 +766,7 @@
                     </details>
                 </div>
 
-                <!-- Cột phải (5/12): Bảng kết quả quét & chỉnh sửa đối chiếu trực tiếp -->
+                <!-- Cột phải (5/12): Bảng kết quả quét & chỉnh sửa đối chiếu -->
                 <div class="lg:col-span-5 flex flex-col bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
                     <div class="p-3 bg-white border-b border-slate-200 space-y-2">
                         <div class="flex items-center justify-between gap-1.5 flex-wrap">
@@ -771,7 +793,6 @@
                         </div>
                     </div>
 
-                    <!-- Bảng chỉnh sửa tọa độ & chiều dài cạnh trước khi áp dụng -->
                     <div class="flex-1 overflow-y-auto max-h-[380px] p-2">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead>
@@ -790,7 +811,6 @@
                         </div>
                     </div>
 
-                    <!-- Thanh xem văn bản OCR thô -->
                     <div id="ocrRawPreviewWrap" class="hidden px-3 py-2 bg-slate-100 border-t border-slate-200">
                         <details class="text-[11px] text-slate-600">
                             <summary class="cursor-pointer font-semibold">Xem văn bản AI/OCR nhận diện thô</summary>
@@ -820,8 +840,8 @@
         </div>
     </div>
 
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <!-- Leaflet JS (bỏ crossorigin, kèm cơ chế tự nạp CDN dự phòng trong JavaScript) -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script>
         /**
@@ -844,7 +864,7 @@
         let currentParcelName = "Chưa quét";
 
         /**
-         * Danh sách đầy đủ 63 tỉnh/thành theo Thông tư 25/2014/TT-BTNMT (áp dụng cho sổ đỏ trước 01/07/2025)
+         * Danh sách đầy đủ 63 tỉnh/thành theo Thông tư 25/2014/TT-BTNMT (sổ đỏ trước 01/07/2025)
          */
         const PROVINCES_63 = [
             { id: "63-angiang", name: "An Giang", lon0: 104.75, dms: "104°45'", group: "63" },
@@ -1058,12 +1078,14 @@
 
         /**
          * =========================================================================
-         * 3. HÀM TÍNH HÌNH HỌC, ĐỊNH DẠNG ĐỘ-PHÚT-GIÂY & TRẠNG THÁI BẢN ĐỒ
+         * 3. HÀM TÍNH HÌNH HỌC, ĐỊNH DẠNG ĐỘ-PHÚT-GIÂY & BẢN ĐỒ GOOGLE MAPS ỔN ĐỊNH
          * =========================================================================
          */
         let map = null;
         let currentBaseLayer = null;
+        let activeLayerType = 'hybrid';
         let baseLayers = {};
+        let mapResizeObserver = null;
         let parcelLayerGroup = null;
         let edgeLabelsGroup = null;
         let markersMap = {};
@@ -1072,6 +1094,34 @@
         let showEdgeLabels = true;
         let isEditMode = false;
         let isMapFullscreen = false;
+
+        // Cấu hình các lớp nền Google Maps (đa subdomain mt0..mt3, ngôn ngữ tiếng Việt, dự phòng Esri/OSM nếu bị chặn)
+        const MAP_LAYER_CONFIGS = {
+            hybrid: {
+                url: 'https://{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}',
+                altUrl: 'https://{s}.google.com/vt/lyrs=s,h&hl=vi&x={x}&y={y}&z={z}',
+                fallbackUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                fallbackAttr: '&copy; Esri World Imagery (Dự phòng)',
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                attribution: '&copy; Google Maps (Vệ tinh &amp; Đường)'
+            },
+            satellite: {
+                url: 'https://{s}.google.com/vt/lyrs=s&hl=vi&x={x}&y={y}&z={z}',
+                altUrl: 'https://mt1.google.com/vt/lyrs=s&hl=vi&x={x}&y={y}&z={z}',
+                fallbackUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                fallbackAttr: '&copy; Esri World Imagery (Dự phòng)',
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                attribution: '&copy; Google Maps (Vệ tinh)'
+            },
+            roadmap: {
+                url: 'https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}',
+                altUrl: 'https://mt1.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}',
+                fallbackUrl: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                fallbackAttr: '&copy; OpenStreetMap (Dự phòng)',
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                attribution: '&copy; Google Maps'
+            }
+        };
 
         function calcDistance(p1, p2) {
             const dx = p2.x - p1.x;
@@ -1237,7 +1287,7 @@
             const dms = formatMeridianDms(val);
             selectedMeridian = {
                 id: 'custom',
-                name: `Tùy chỉnh`,
+                name: 'Tùy chỉnh',
                 lon0: val,
                 dms: dms,
                 group: 'custom'
@@ -1254,38 +1304,176 @@
                 `${selectedMeridian.name}${suffix} — ${selectedMeridian.dms}`;
         }
 
+        /**
+         * Nạp động Leaflet CSS/JS từ các CDN dự phòng nếu CDN chính bị chặn
+         */
+        function loadScriptOnce(url) {
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = url;
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+            });
+        }
+
+        function loadStyleOnce(url) {
+            if (document.querySelector(`link[href="${url}"]`)) return;
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = url;
+            document.head.appendChild(link);
+        }
+
+        async function ensureLeafletLoaded() {
+            if (typeof L !== 'undefined') return true;
+            const fallbacks = [
+                {
+                    css: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
+                    js: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'
+                },
+                {
+                    css: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+                    js: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+                }
+            ];
+            for (const cdn of fallbacks) {
+                try {
+                    loadStyleOnce(cdn.css);
+                    await loadScriptOnce(cdn.js);
+                    if (typeof L !== 'undefined') return true;
+                } catch (_) {
+                    // Thử CDN kế tiếp
+                }
+            }
+            return false;
+        }
+
+        async function retryLoadMapLibrary() {
+            const overlay = document.getElementById('mapErrorOverlay');
+            if (overlay) overlay.classList.add('hidden');
+            const ok = await ensureLeafletLoaded();
+            if (ok) {
+                initMap();
+                recalculateAndRender(convertedPoints.length > 0);
+            } else if (overlay) {
+                overlay.classList.remove('hidden');
+                showToast('Vẫn chưa tải được thư viện bản đồ, kiểm tra lại mạng nhé.');
+            }
+        }
+
+        /**
+         * Tạo lớp tile Google Maps kèm referrerPolicy='no-referrer', tự thử lại 1 lần khi lỗi
+         * và chỉ chuyển sang lớp dự phòng Esri/OSM nếu Google thực sự bị chặn hoàn toàn
+         */
+        function createGoogleTileLayer(type) {
+            const cfg = MAP_LAYER_CONFIGS[type] || MAP_LAYER_CONFIGS.hybrid;
+            const GoogleLayer = L.TileLayer.extend({
+                createTile: function (coords, done) {
+                    const tile = L.TileLayer.prototype.createTile.call(this, coords, done);
+                    tile.referrerPolicy = 'no-referrer';
+                    tile.decoding = 'async';
+                    return tile;
+                }
+            });
+
+            const layer = new GoogleLayer(cfg.url, {
+                subdomains: cfg.subdomains,
+                maxZoom: 22,
+                maxNativeZoom: 20,
+                attribution: cfg.attribution,
+                detectRetina: false
+            });
+
+            let loadedCount = 0;
+            let errorCount = 0;
+            let fallbackActivated = false;
+
+            layer.on('tileload', () => {
+                loadedCount++;
+            });
+
+            layer.on('tileerror', (evt) => {
+                const img = evt && evt.tile;
+                const coords = evt && evt.coords;
+                if (img && coords && !img.dataset.retried) {
+                    img.dataset.retried = '1';
+                    const sub = cfg.subdomains[Math.abs(coords.x + coords.y) % cfg.subdomains.length];
+                    img.referrerPolicy = 'no-referrer';
+                    img.src = cfg.altUrl
+                        .replace('{s}', sub)
+                        .replace('{x}', coords.x)
+                        .replace('{y}', coords.y)
+                        .replace('{z}', coords.z);
+                    return;
+                }
+                errorCount++;
+                if (!fallbackActivated && loadedCount === 0 && errorCount >= 6 && map && activeLayerType === type) {
+                    fallbackActivated = true;
+                    const fbLayer = L.tileLayer(cfg.fallbackUrl, {
+                        maxZoom: 20,
+                        maxNativeZoom: type === 'roadmap' ? 19 : 18,
+                        attribution: cfg.fallbackAttr
+                    });
+                    map.removeLayer(layer);
+                    currentBaseLayer = fbLayer;
+                    baseLayers[type] = fbLayer;
+                    fbLayer.addTo(map);
+                    showToast('Google Maps tạm khó truy cập, đã chuyển sang nền bản đồ dự phòng.');
+                }
+            });
+
+            return layer;
+        }
+
         function initMap() {
+            const overlay = document.getElementById('mapErrorOverlay');
+            if (typeof L === 'undefined') {
+                if (overlay) overlay.classList.remove('hidden');
+                return;
+            }
+            if (overlay) overlay.classList.add('hidden');
+
+            if (map) {
+                try { map.remove(); } catch (_) {}
+                map = null;
+            }
+
             map = L.map('map', {
                 zoomControl: true,
                 maxZoom: 22
             }).setView([14.0465, 108.0015], 14);
 
             baseLayers = {
-                hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
-                    maxZoom: 22,
-                    maxNativeZoom: 20,
-                    attribution: '&copy; Google Maps (Vệ tinh &amp; Đường)'
-                }),
-                satellite: L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
-                    maxZoom: 22,
-                    maxNativeZoom: 20,
-                    attribution: '&copy; Google Maps (Vệ tinh)'
-                }),
-                roadmap: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-                    maxZoom: 22,
-                    maxNativeZoom: 20,
-                    attribution: '&copy; Google Maps'
-                })
+                hybrid: createGoogleTileLayer('hybrid'),
+                satellite: createGoogleTileLayer('satellite'),
+                roadmap: createGoogleTileLayer('roadmap')
             };
 
+            activeLayerType = 'hybrid';
             currentBaseLayer = baseLayers.hybrid;
             currentBaseLayer.addTo(map);
 
             parcelLayerGroup = L.layerGroup().addTo(map);
             edgeLabelsGroup = L.layerGroup().addTo(map);
 
+            // Cân chỉnh lại kích thước bản đồ nhiều lần sau khi Tailwind dàn trang xong
+            [120, 450, 1000].forEach(delay => {
+                setTimeout(() => { if (map) map.invalidateSize(); }, delay);
+            });
+
+            // Theo dõi thay đổi kích thước vùng chứa #mapWrapper để không bị xám/khuyết bản đồ
+            const wrapper = document.getElementById('mapWrapper');
+            if (wrapper && typeof ResizeObserver !== 'undefined') {
+                if (mapResizeObserver) mapResizeObserver.disconnect();
+                mapResizeObserver = new ResizeObserver(() => {
+                    if (map) map.invalidateSize();
+                });
+                mapResizeObserver.observe(wrapper);
+            }
+
             window.addEventListener('resize', () => {
-                setTimeout(() => map.invalidateSize(), 150);
+                setTimeout(() => { if (map) map.invalidateSize(); }, 150);
             });
 
             document.addEventListener('keydown', (e) => {
@@ -1351,6 +1539,7 @@
 
         function setBaseLayer(type) {
             if (!map || !baseLayers[type]) return;
+            activeLayerType = type;
             if (currentBaseLayer) map.removeLayer(currentBaseLayer);
             currentBaseLayer = baseLayers[type];
             currentBaseLayer.addTo(map);
@@ -1436,7 +1625,7 @@
         }
 
         function renderMapLayers() {
-            if (!parcelLayerGroup || !edgeLabelsGroup) return;
+            if (!map || !parcelLayerGroup || !edgeLabelsGroup) return;
             parcelLayerGroup.clearLayers();
             edgeLabelsGroup.clearLayers();
             markersMap = {};
@@ -1611,8 +1800,10 @@
 
         function toggleEdgeLabels() {
             showEdgeLabels = !showEdgeLabels;
-            if (showEdgeLabels) edgeLabelsGroup.addTo(map);
-            else map.removeLayer(edgeLabelsGroup);
+            if (map && edgeLabelsGroup) {
+                if (showEdgeLabels) edgeLabelsGroup.addTo(map);
+                else map.removeLayer(edgeLabelsGroup);
+            }
             showToast(showEdgeLabels ? "Đã hiện kích thước cạnh" : "Đã ẩn kích thước cạnh");
         }
 
@@ -1668,7 +1859,7 @@
 
         function focusVertex(id) {
             const marker = markersMap[id];
-            if (!marker) return;
+            if (!marker || !map) return;
             map.setView(marker.getLatLng(), Math.max(map.getZoom(), 20), { animate: true });
             marker.openPopup();
 
@@ -2908,7 +3099,6 @@ QUY TẮC BẮT BUỘC:
                 })
                 .filter(p => !isNaN(p.x) && !isNaN(p.y) && p.x > 0 && p.y > 0);
 
-            // Bước then chốt: tự động đảo chuẩn X↔Y (nếu X 6 chữ số & Y 7 chữ số), gộp đỉnh trùng & tự sửa lỗi chữ số
             const normalized = normalizeAndDeduplicatePoints(mappedPts);
             const verified = verifyAndRepairParcelGeometry(normalized.points);
             const validPts = verified.points;
@@ -3822,11 +4012,18 @@ QUY TẮC BẮT BUỘC:
          * 6. KHỞI CHẠY ỨNG DỤNG KHI TẢI XONG TRANG
          * =========================================================================
          */
-        window.onload = function () {
+        window.onload = async function () {
             try {
                 initSelectOptions();
-                initMap();
                 recalculateAndRender(false);
+                const leafletReady = await ensureLeafletLoaded();
+                if (leafletReady) {
+                    initMap();
+                    recalculateAndRender(false);
+                } else {
+                    const overlay = document.getElementById('mapErrorOverlay');
+                    if (overlay) overlay.classList.remove('hidden');
+                }
             } catch (err) {
                 console.error("Lỗi khởi tạo ứng dụng:", err);
                 showToast("Có lỗi khi khởi tạo bản đồ, vui lòng tải lại trang.");
