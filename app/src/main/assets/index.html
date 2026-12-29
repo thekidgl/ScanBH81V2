@@ -468,7 +468,7 @@
         </section>
     </main>
 
-    <!-- MODAL NHẬP ẢNH BẢNG LIỆT KÊ TỌA ĐỘ & QUÉT OCR (TỐI ƯU KHÔNG BỊ CHE CHÂN TRANG TRÊN CHROME DI ĐỘNG) -->
+    <!-- MODAL NHẬP ẢNH BẢNG LIỆT KÊ TỌA ĐỘ & QUÉT OCR -->
     <div id="importModal" class="fixed inset-0 z-[2000] hidden bg-slate-900/60 flex items-center justify-center p-2 sm:p-4">
         <div class="bg-white rounded-xl border border-slate-300 w-full max-w-5xl max-h-[92dvh] sm:max-h-[94dvh] flex flex-col overflow-hidden">
             <!-- Tiêu đề Modal -->
@@ -558,7 +558,7 @@
                                 </button>
                             </div>
 
-                            <!-- Thanh nút chụp hình tròn lớn ở chính giữa phía dưới (giống app camera điện thoại) -->
+                            <!-- Thanh nút chụp hình tròn lớn ở chính giữa phía dưới -->
                             <div class="absolute bottom-0 inset-x-0 pb-4 pt-6 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent flex items-center justify-around px-4 z-10">
                                 <button type="button" onclick="triggerNativeCamera()" title="Mở app Camera gốc của điện thoại"
                                         class="px-3 py-2 rounded-full bg-slate-900/80 hover:bg-slate-800 text-white text-[11px] font-semibold border border-white/20 backdrop-blur-sm whitespace-nowrap transition-colors">
@@ -620,7 +620,6 @@
 
                     <!-- Khung xem ảnh & khoanh vùng cắt (hiện khi đã nạp ảnh) -->
                     <div id="imageEditorContainer" class="hidden flex flex-col gap-2.5">
-                        <!-- Thanh điều khiển ảnh gọn đều, không cắt chữ -->
                         <div class="flex flex-col gap-2 bg-slate-100 rounded-xl p-2.5 border border-slate-200">
                             <div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5">
                                 <button type="button" onclick="startLiveCamera()" title="Mở camera chụp ảnh mới"
@@ -690,7 +689,7 @@
                             <canvas id="cropCanvas"></canvas>
                         </div>
 
-                        <!-- Chọn chế độ quét & nút Quét chính tách tầng rõ chữ trên mọi kích thước màn hình -->
+                        <!-- Chọn chế độ quét & nút Quét chính -->
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-2.5">
                             <div class="grid grid-cols-2 gap-1 rounded-lg bg-slate-200/80 p-1 text-xs font-semibold">
                                 <button id="ocrModeAiBtn" type="button" onclick="setOcrEngineMode('gemini')"
@@ -711,7 +710,7 @@
                             </button>
 
                             <p class="text-[11px] text-slate-500">
-                                💡 <strong>Mẹo:</strong> Chế độ <strong>✦ AI Gemini</strong> hỗ trợ cả <strong>bảng đơn lẫn bảng đôi nhiều tọa độ</strong> (30–100+ đỉnh), tự gộp đỉnh trùng chuyển bảng/khép vòng và tự chuẩn hóa cột X↔Y bị đảo. Bạn cũng có thể chuyển sang <em>OCR tại máy</em> khi ngoại tuyến.
+                                💡 <strong>Mẹo:</strong> Chế độ <strong>✦ AI Gemini</strong> hỗ trợ cả <strong>bảng đơn lẫn bảng đôi nhiều tọa độ</strong> (30–100+ đỉnh), tự gộp đỉnh trùng chuyển bảng/khép vòng và tự chuẩn hóa cột X↔Y bị đảo.
                             </p>
                         </div>
 
@@ -728,7 +727,7 @@
                         </div>
                     </div>
 
-                    <!-- Mục phụ: Dán nhanh văn bản tọa độ (phòng trường hợp copy từ Excel/Zalo) -->
+                    <!-- Mục phụ: Dán nhanh văn bản tọa độ -->
                     <details class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs">
                         <summary class="font-semibold text-slate-700 cursor-pointer select-none">
                             Hoặc dán nhanh danh sách tọa độ văn bản (từ Zalo / Excel / Notepad)
@@ -784,26 +783,24 @@
                                     <th class="py-1.5 px-0.5 w-6"></th>
                                 </tr>
                             </thead>
-                            <tbody id="draftTableBody" class="divide-y divide-slate-200/70">
-                                <!-- Dòng tọa độ quét được -->
-                            </tbody>
+                            <tbody id="draftTableBody" class="divide-y divide-slate-200/70"></tbody>
                         </table>
                         <div id="draftEmptyState" class="py-10 px-4 text-center text-xs text-slate-400">
-                            Tải ảnh lên và nhấn <strong>Quét tọa độ &amp; cạnh</strong>, hoặc nhấn <strong>+ Thêm đỉnh</strong> để nhập tay đối chiếu ngay cạnh ảnh.
+                            Tải ảnh lên và nhấn <strong>Quét tọa độ bằng AI Gemini</strong>, hoặc nhấn <strong>+ Thêm đỉnh</strong> để nhập tay đối chiếu ngay cạnh ảnh.
                         </div>
                     </div>
 
-                    <!-- Thanh xem văn bản OCR thô (debug nhanh khi cần) -->
+                    <!-- Thanh xem văn bản OCR thô -->
                     <div id="ocrRawPreviewWrap" class="hidden px-3 py-2 bg-slate-100 border-t border-slate-200">
                         <details class="text-[11px] text-slate-600">
-                            <summary class="cursor-pointer font-semibold">Xem văn bản OCR nhận diện thô</summary>
+                            <summary class="cursor-pointer font-semibold">Xem văn bản AI/OCR nhận diện thô</summary>
                             <pre id="ocrRawPreview" class="mt-1 p-2 bg-white rounded-lg border border-slate-200 overflow-x-auto max-h-24 text-[10px] font-mono whitespace-pre-wrap"></pre>
                         </details>
                     </div>
                 </div>
             </div>
 
-            <!-- Chân Modal có đệm đáy an toàn để không bị thanh công cụ Chrome di động che nút -->
+            <!-- Chân Modal -->
             <div class="px-3.5 sm:px-5 pt-3 mobile-safe-modal-footer bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <button type="button" onclick="restoreSample564()"
                         class="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors">
@@ -843,7 +840,6 @@
             { id: 7, x: 1553416.92, y: 443536.87, docLen: 5.30 }
         ];
 
-        // Trạng thái mặc định ban đầu: chưa quét / chưa nạp thửa đất nào
         let pointsData = [];
         let currentParcelName = "Chưa quét";
 
@@ -969,24 +965,18 @@
         /**
          * =========================================================================
          * 2. THUẬT TOÁN QUY ĐỔI CHÍNH XÁC VN-2000 → WGS-84 (GOOGLE MAPS)
-         *    - Bước 1: Chiếu ngược Transverse Mercator (Snyder 1987) trên Ellipsoid WGS84
-         *    - Bước 2: Chuyển trắc địa (B, L, H=0) → Đề-các không gian (ECEF)
-         *    - Bước 3: Biến đổi Helmert 7 tham số theo QĐ 05/2007/QĐ-BTNMT (EPSG Position Vector)
-         *    - Bước 4: Chuyển ECEF → Trắc địa WGS-84 (Lặp Bowring sai số < 0.0001 m)
          * =========================================================================
          */
         function vn2000ToWgs84(northingX, eastingY, lon0Deg, k0 = 0.9999) {
-            // Thông số Ellipsoid WGS-84 (dùng chung cho cả VN-2000 và WGS-84)
             const a = 6378137.0;
             const f = 1.0 / 298.257223563;
             const e2 = 2 * f - f * f;
             const ep2 = e2 / (1.0 - e2);
 
-            const x0 = 500000.0; // False Easting (m)
-            const y0 = 0.0;      // False Northing (m)
+            const x0 = 500000.0;
+            const y0 = 0.0;
             const lon0 = lon0Deg * Math.PI / 180.0;
 
-            // --- BƯỚC 1: Transverse Mercator Inverse ---
             const x = eastingY - x0;
             const y = northingX - y0;
 
@@ -1028,7 +1018,6 @@
                 + (5.0 - 2.0 * C1 + 28.0 * T1 - 3.0 * C1 * C1 + 8.0 * ep2 + 24.0 * T1 * T1) * D5 / 120.0
             ) / cos1;
 
-            // --- BƯỚC 2: Geodetic (VN-2000) -> ECEF ---
             const sinLat = Math.sin(latVn);
             const cosLat = Math.cos(latVn);
             const Nu = a / Math.sqrt(1.0 - e2 * sinLat * sinLat);
@@ -1038,7 +1027,6 @@
             const Y_vn = (Nu + h) * cosLat * Math.sin(lonVn);
             const Z_vn = (Nu * (1.0 - e2) + h) * sinLat;
 
-            // --- BƯỚC 3: 7 tham số Helmert (VN-2000 -> WGS-84, chuẩn PROJ4/EPSG:3405/5897) ---
             const dx = -191.90441429;
             const dy = -39.30318279;
             const dz = -111.45032835;
@@ -1052,7 +1040,6 @@
             const Y_wgs = dy + s * (rz * X_vn + Y_vn - rx * Z_vn);
             const Z_wgs = dz + s * (-ry * X_vn + rx * Y_vn + Z_vn);
 
-            // --- BƯỚC 4: ECEF -> Geodetic (WGS-84) ---
             const p = Math.sqrt(X_wgs * X_wgs + Y_wgs * Y_wgs);
             const lonWgs = Math.atan2(Y_wgs, X_wgs);
             let latWgs = Math.atan2(Z_wgs, p * (1.0 - e2));
@@ -1081,22 +1068,17 @@
         let edgeLabelsGroup = null;
         let markersMap = {};
         let convertedPoints = [];
-        let centroidWgs = { lat: 14.045, lng: 108.0 };
+        let centroidWgs = { lat: 14.0465, lng: 108.0015 };
         let showEdgeLabels = true;
         let isEditMode = false;
         let isMapFullscreen = false;
-        /**
-         * Tính khoảng cách Euclid (m) giữa hai đỉnh trên mặt phẳng VN-2000
-         */
+
         function calcDistance(p1, p2) {
             const dx = p2.x - p1.x;
             const dy = p2.y - p1.y;
             return Math.sqrt(dx * dx + dy * dy);
         }
 
-        /**
-         * Tính diện tích đa giác (m²) theo công thức Shoelace (Gauss) trên mặt phẳng VN-2000
-         */
         function calcPolygonArea(pts) {
             if (!pts || pts.length < 3) return 0;
             let sum = 0;
@@ -1107,9 +1089,6 @@
             return Math.abs(sum) / 2.0;
         }
 
-        /**
-         * Định dạng tọa độ thập phân sang Độ° Phút' Giây" (DMS)
-         */
         function toDMS(deg, isLat) {
             const dir = isLat ? (deg >= 0 ? 'B' : 'N') : (deg >= 0 ? 'Đ' : 'T');
             const abs = Math.abs(deg);
@@ -1120,9 +1099,6 @@
             return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(5, '0')}"${dir}`;
         }
 
-        /**
-         * Khởi tạo bộ chọn tỉnh/thành có tìm kiếm & sự kiện đóng mở dropdown
-         */
         function initSelectOptions() {
             updateSelectedMeridianUI();
             renderProvinceList();
@@ -1131,7 +1107,6 @@
                 recalculateAndRender(true);
             });
 
-            // Đóng dropdown khi bấm ra ngoài
             document.addEventListener('click', (e) => {
                 const wrapper = document.getElementById('provincePickerWrapper');
                 const panel = document.getElementById('provinceDropdownPanel');
@@ -1140,13 +1115,9 @@
                 }
             });
 
-            // Hỗ trợ kéo thả & dán ảnh trực tiếp vào trang
             setupImportDragAndPaste();
         }
 
-        /**
-         * Chuẩn hóa chuỗi tiếng Việt không dấu để tìm tỉnh nhanh (vd: "ha noi" -> "TP. Hà Nội")
-         */
         function normalizeVi(str) {
             return (str || '')
                 .toLowerCase()
@@ -1195,7 +1166,6 @@
             else if (activeProvinceTab === '34') list = PROVINCES_34;
             else list = ALL_MERIDIANS;
 
-            // Khi người dùng gõ từ khóa, tự động lọc trên danh sách (nếu đang ở tab 63/34 không thấy thì tìm toàn bộ)
             let filtered = list.filter(item => {
                 if (!query) return true;
                 return normalizeVi(item.name).includes(query)
@@ -1284,16 +1254,12 @@
                 `${selectedMeridian.name}${suffix} — ${selectedMeridian.dms}`;
         }
 
-        /**
-         * Khởi tạo bản đồ Leaflet với các lớp nền Google Maps (Vệ tinh Hybrid, Vệ tinh, Đường phố)
-         */
         function initMap() {
             map = L.map('map', {
                 zoomControl: true,
                 maxZoom: 22
-            }).setView([14.0465, 108.0015], 14); // View mặc định ban đầu tại Biển Hồ (Pleiku, Gia Lai)
+            }).setView([14.0465, 108.0015], 14);
 
-            // Lớp nền Google Maps
             baseLayers = {
                 hybrid: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
                     maxZoom: 22,
@@ -1318,12 +1284,10 @@
             parcelLayerGroup = L.layerGroup().addTo(map);
             edgeLabelsGroup = L.layerGroup().addTo(map);
 
-            // Đảm bảo bản đồ tự cân chỉnh kích thước khi xoay màn hình / thay đổi cửa sổ
             window.addEventListener('resize', () => {
                 setTimeout(() => map.invalidateSize(), 150);
             });
 
-            // Đồng bộ trạng thái khi thoát chế độ toàn màn hình bằng phím ESC hoặc nút hệ thống
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && isMapFullscreen) {
                     setMapFullscreen(false);
@@ -1336,9 +1300,6 @@
             });
         }
 
-        /**
-         * Bật / tắt chế độ xem toàn màn hình cho khung bản đồ (tương thích cả Chrome di động & iframe)
-         */
         function toggleMapFullscreen() {
             setMapFullscreen(!isMapFullscreen);
         }
@@ -1353,19 +1314,13 @@
                 if (enable) {
                     if (mapSection.requestFullscreen && !document.fullscreenElement) {
                         const req = mapSection.requestFullscreen();
-                        if (req && typeof req.catch === 'function') {
-                            req.catch(() => {});
-                        }
+                        if (req && typeof req.catch === 'function') req.catch(() => {});
                     }
                 } else if (document.fullscreenElement && document.exitFullscreen) {
                     const ex = document.exitFullscreen();
-                    if (ex && typeof ex.catch === 'function') {
-                        ex.catch(() => {});
-                    }
+                    if (ex && typeof ex.catch === 'function') ex.catch(() => {});
                 }
-            } catch (_) {
-                // Giữ nguyên chế độ toàn màn hình CSS nếu trình duyệt/iframe không cho gọi Fullscreen API
-            }
+            } catch (_) {}
         }
 
         function applyMapFullscreenUI(enable) {
@@ -1376,9 +1331,7 @@
             const iconCompress = document.getElementById('iconFullscreenCompress');
 
             isMapFullscreen = enable;
-            if (mapSection) {
-                mapSection.classList.toggle('map-fullscreen-active', enable);
-            }
+            if (mapSection) mapSection.classList.toggle('map-fullscreen-active', enable);
             document.body.classList.toggle('overflow-hidden', enable);
 
             if (txt) txt.textContent = enable ? 'Thu nhỏ' : 'Toàn màn hình';
@@ -1396,14 +1349,9 @@
             }
         }
 
-        /**
-         * Chuyển đổi lớp nền Google Maps (Vệ tinh + Đường / Vệ tinh / Bản đồ phố)
-         */
         function setBaseLayer(type) {
             if (!map || !baseLayers[type]) return;
-            if (currentBaseLayer) {
-                map.removeLayer(currentBaseLayer);
-            }
+            if (currentBaseLayer) map.removeLayer(currentBaseLayer);
             currentBaseLayer = baseLayers[type];
             currentBaseLayer.addTo(map);
 
@@ -1415,17 +1363,12 @@
             Object.entries(btnMap).forEach(([key, btnId]) => {
                 const btn = document.getElementById(btnId);
                 if (!btn) return;
-                if (key === type) {
-                    btn.className = 'layer-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-white text-blue-700';
-                } else {
-                    btn.className = 'layer-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-600 hover:text-slate-900';
-                }
+                btn.className = key === type
+                    ? 'layer-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-white text-blue-700'
+                    : 'layer-btn px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-600 hover:text-slate-900';
             });
         }
 
-        /**
-         * Quy đổi toàn bộ tọa độ VN-2000 sang WGS-84, tính diện tích/chu vi và vẽ lại bản đồ + bảng
-         */
         function recalculateAndRender(shouldFit = false) {
             const lon0 = selectedMeridian ? selectedMeridian.lon0 : 108.5;
             const k0 = parseFloat(document.getElementById('zoneSelect')?.value) || 0.9999;
@@ -1461,16 +1404,13 @@
             const area = calcPolygonArea(pointsData);
             const hasPoints = convertedPoints.length > 0;
 
-            // Cập nhật tiêu đề, thống kê và liên kết mở Google Maps
             const badgeEl = document.getElementById('parcelTitleBadge');
             if (badgeEl) {
                 badgeEl.textContent = hasPoints ? `• ${currentParcelName}` : '• Chưa quét';
                 badgeEl.className = hasPoints ? 'text-blue-600' : 'text-slate-400 font-medium';
             }
             const centroidCardEl = document.getElementById('centroidCard');
-            if (centroidCardEl) {
-                centroidCardEl.classList.toggle('hidden', !hasPoints);
-            }
+            if (centroidCardEl) centroidCardEl.classList.toggle('hidden', !hasPoints);
             const centroidTitleEl = document.getElementById('centroidTitle');
             if (centroidTitleEl) centroidTitleEl.textContent = `Tâm ${currentParcelName} (Google Maps)`;
             const centroidCoordsEl = document.getElementById('centroidCoords');
@@ -1480,9 +1420,7 @@
                     : '--';
             }
             const gmapBtn = document.getElementById('openCentroidGmap');
-            if (gmapBtn) {
-                gmapBtn.href = buildGoogleMapsUrl(centroidWgs.lat, centroidWgs.lng);
-            }
+            if (gmapBtn) gmapBtn.href = buildGoogleMapsUrl(centroidWgs.lat, centroidWgs.lng);
 
             const statAreaEl = document.getElementById('statArea');
             if (statAreaEl) statAreaEl.textContent = hasPoints ? `${area.toFixed(2)} m²` : '-- m²';
@@ -1494,14 +1432,9 @@
             renderMapLayers();
             renderTable();
 
-            if (shouldFit && hasPoints) {
-                fitParcelBounds();
-            }
+            if (shouldFit && hasPoints) fitParcelBounds();
         }
 
-        /**
-         * Vẽ đa giác ranh giới, nhãn chiều dài cạnh và marker từng đỉnh lên bản đồ Google Maps
-         */
         function renderMapLayers() {
             if (!parcelLayerGroup || !edgeLabelsGroup) return;
             parcelLayerGroup.clearLayers();
@@ -1594,9 +1527,6 @@
             }
         }
 
-        /**
-         * Phóng to bản đồ vừa khít toàn bộ các đỉnh của thửa đất
-         */
         function fitParcelBounds() {
             if (!map) return;
             if (!convertedPoints.length) {
@@ -1615,22 +1545,13 @@
 
         /**
          * =========================================================================
-         * 4. TIỆN ÍCH MỞ GOOGLE MAPS, SAO CHÉP (TƯƠNG THÍCH IFRAME) & XUẤT FILE KML
+         * 4. TIỆN ÍCH MỞ GOOGLE MAPS, SAO CHÉP & XUẤT FILE KML
          * =========================================================================
-         */
-        /**
-         * Tạo liên kết Google Maps định dạng chuẩn gọn (?q=lat,lng) như phiên bản đầu,
-         * tương thích tốt với cả Chrome di động, Safari và trình nhận diện ứng dụng Android
          */
         function buildGoogleMapsUrl(lat, lng) {
             return `https://www.google.com/maps?q=${Number(lat).toFixed(6)},${Number(lng).toFixed(6)}`;
         }
 
-        /**
-         * Theo dõi không chặn (non-blocking) sau khi bấm liên kết Google Maps:
-         * Nếu mở được sang Google Maps / tab mới thì không hiển thị gì thêm;
-         * nếu trình xem trước trong ứng dụng di động chặn mở liên kết ngoài, hiện thanh thông báo nhỏ có nút Copy link nhanh.
-         */
         function trackGmapNavigation(url) {
             let leftPage = false;
             const markLeft = () => { leftPage = true; };
@@ -1649,9 +1570,6 @@
             }, 900);
         }
 
-        /**
-         * Hiển thị thông báo dạng Toast mượt mà (hỗ trợ nút thao tác nhanh tùy chọn)
-         */
         let toastTimer = null;
         function showToast(msg, action = null) {
             const toast = document.getElementById('toast');
@@ -1661,9 +1579,7 @@
 
             if (action && action.label && typeof action.onClick === 'function') {
                 actionBtn.textContent = action.label;
-                actionBtn.onclick = () => {
-                    action.onClick();
-                };
+                actionBtn.onclick = () => action.onClick();
                 actionBtn.classList.remove('hidden');
                 if (toastInner) {
                     toastInner.classList.remove('pointer-events-none');
@@ -1682,7 +1598,7 @@
             toast.classList.add('translate-y-0', 'opacity-100');
 
             clearTimeout(toastTimer);
-            const duration = action ? 5500 : 2600;
+            const duration = action ? 5500 : 3800;
             toastTimer = setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
                 toast.classList.remove('translate-y-0', 'opacity-100');
@@ -1693,22 +1609,13 @@
             }, duration);
         }
 
-        /**
-         * Bật/tắt hiển thị nhãn chiều dài cạnh
-         */
         function toggleEdgeLabels() {
             showEdgeLabels = !showEdgeLabels;
-            if (showEdgeLabels) {
-                edgeLabelsGroup.addTo(map);
-            } else {
-                map.removeLayer(edgeLabelsGroup);
-            }
+            if (showEdgeLabels) edgeLabelsGroup.addTo(map);
+            else map.removeLayer(edgeLabelsGroup);
             showToast(showEdgeLabels ? "Đã hiện kích thước cạnh" : "Đã ẩn kích thước cạnh");
         }
 
-        /**
-         * Bật/tắt chế độ sửa trực tiếp tọa độ X, Y
-         */
         function toggleEditMode() {
             isEditMode = !isEditMode;
             const btnText = document.getElementById('editBtnText');
@@ -1728,13 +1635,8 @@
             renderTable();
         }
 
-        /**
-         * Thêm một đỉnh mới ngay trong bảng chính khi ở chế độ chỉnh sửa
-         */
         function addPointRow() {
-            if (!pointsData.length && currentParcelName === "Chưa quét") {
-                currentParcelName = "Thửa mới";
-            }
+            if (!pointsData.length && currentParcelName === "Chưa quét") currentParcelName = "Thửa mới";
             const last = pointsData[pointsData.length - 1] || { x: 1553415.00, y: 443540.00 };
             pointsData.push({
                 id: pointsData.length + 1,
@@ -1746,9 +1648,6 @@
             showToast(`Đã thêm đỉnh số ${pointsData.length}`);
         }
 
-        /**
-         * Xóa một đỉnh trong bảng chính khi ở chế độ chỉnh sửa
-         */
         function deletePointRow(idx) {
             if (pointsData.length <= 1) {
                 showToast("Cần giữ lại ít nhất 1 đỉnh tọa độ!");
@@ -1759,9 +1658,6 @@
             recalculateAndRender(false);
         }
 
-        /**
-         * Cập nhật giá trị khi người dùng chỉnh sửa X hoặc Y trong bảng
-         */
         function updatePointCoord(index, field, value) {
             const parsed = parseFloat(value.replace(',', '.'));
             if (!isNaN(parsed)) {
@@ -1770,27 +1666,17 @@
             }
         }
 
-        /**
-         * Đưa bản đồ đến một đỉnh cụ thể và mở popup
-         */
         function focusVertex(id) {
             const marker = markersMap[id];
             if (!marker) return;
-            const latLng = marker.getLatLng();
-            map.setView(latLng, Math.max(map.getZoom(), 20), { animate: true });
+            map.setView(marker.getLatLng(), Math.max(map.getZoom(), 20), { animate: true });
             marker.openPopup();
 
-            // Đánh dấu hàng đang chọn
-            document.querySelectorAll('#coordsTableBody tr').forEach(tr => {
-                tr.classList.remove('bg-blue-50/90');
-            });
+            document.querySelectorAll('#coordsTableBody tr').forEach(tr => tr.classList.remove('bg-blue-50/90'));
             const row = document.getElementById(`row-${id}`);
             if (row) row.classList.add('bg-blue-50/90');
         }
 
-        /**
-         * Hiển thị bảng danh sách các đỉnh quy đổi
-         */
         function renderTable() {
             const tbody = document.getElementById('coordsTableBody');
             tbody.innerHTML = '';
@@ -1910,11 +1796,8 @@
                 textarea.select();
                 const ok = document.execCommand('copy');
                 document.body.removeChild(textarea);
-                if (ok) {
-                    showToast(successMsg);
-                } else {
-                    showToast("Không thể tự động sao chép, vui lòng bôi đen để copy.");
-                }
+                if (ok) showToast(successMsg);
+                else showToast("Không thể tự động sao chép, vui lòng bôi đen để copy.");
             } catch (e) {
                 showToast("Lỗi khi sao chép tọa độ.");
             }
@@ -1925,8 +1808,7 @@
                 showToast("Chưa có dữ liệu tọa độ thửa đất để sao chép!");
                 return;
             }
-            const text = `${centroidWgs.lat.toFixed(6)}, ${centroidWgs.lng.toFixed(6)}`;
-            copyText(text, "Đã sao chép tọa độ tâm thửa!");
+            copyText(`${centroidWgs.lat.toFixed(6)}, ${centroidWgs.lng.toFixed(6)}`, "Đã sao chép tọa độ tâm thửa!");
         }
 
         function copyAllCoords() {
@@ -1948,9 +1830,6 @@
             copyText(lines.join('\n'), "Đã sao chép toàn bộ bảng tọa độ!");
         }
 
-        /**
-         * Xuất file KML chuẩn để mở trực tiếp trên Google Earth hoặc Google My Maps
-         */
         function exportKML() {
             if (!convertedPoints.length) {
                 showToast("Chưa có tọa độ nào để xuất file KML!");
@@ -2011,45 +1890,36 @@
 
         /**
          * =========================================================================
-         * 5. TÍNH NĂNG NHẬP ẢNH BẢNG TỌA ĐỘ, XỬ LÝ ẢNH & QUÉT OCR TỐI ƯU (TESSERACT.JS)
+         * 5. NHẬP ẢNH, CAMERA, TIỀN XỬ LÝ & QUÉT AI GEMINI (WORKER PROXY) + OCR OFFLINE
          * =========================================================================
          */
         let loadedImg = null;
-        let imgRotation = 0; // 0, 90, 180, 270
-        let cropRect = null; // { x, y, w, h } theo hệ tọa độ canvas hiển thị
+        let imgRotation = 0;
+        let cropRect = null;
         let isDraggingCrop = false;
         let dragStartPt = null;
         let draftPoints = [];
         let isOcrRunning = false;
-        let cachedPreviewCanvas = null; // Bộ nhớ đệm ảnh lọc khi bật "Xem ảnh lọc OCR"
-        let sharedOcrWorker = null;     // Tái sử dụng worker Tesseract để các lần quét sau nhanh hơn
+        let cachedPreviewCanvas = null;
+        let sharedOcrWorker = null;
         let activeOcrLogger = null;
-        let ocrEngineMode = 'gemini';   // Mặc định dùng AI Gemini Vision cho độ chính xác cao nhất, tự dự phòng sang 'local'
+        let ocrEngineMode = 'gemini';
         let lastDetectedSkewDeg = 0;
         let cameraStream = null;
-        let cameraFacingMode = 'environment'; // Ưu tiên camera sau khi chụp sổ đỏ
+        let cameraFacingMode = 'environment';
         let cameraTorchEnabled = false;
-        let pendingCameraPreviewDataUrl = null; // Lưu tạm ảnh vừa chụp để xem trước trước khi quét
+        let pendingCameraPreviewDataUrl = null;
 
         function openImportModal() {
-            const modal = document.getElementById('importModal');
-            modal.classList.remove('hidden');
-            if (!draftPoints.length) {
-                renderDraftTable();
-            }
+            document.getElementById('importModal').classList.remove('hidden');
+            if (!draftPoints.length) renderDraftTable();
         }
 
-        /**
-         * Mở trực tiếp giao diện chụp ảnh để quét từ nút "Chụp ảnh quét" trên thanh tiêu đề
-         */
         function openCameraScanner() {
             openImportModal();
             startLiveCamera();
         }
 
-        /**
-         * Khởi chạy camera trực tiếp (getUserMedia) với độ phân giải cao để chụp rõ số trên sổ đỏ
-         */
         async function startLiveCamera() {
             stopLiveCamera();
 
@@ -2080,36 +1950,47 @@
             }
 
             try {
-                const constraints = {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
                     audio: false,
                     video: {
                         facingMode: { ideal: cameraFacingMode },
                         width: { ideal: 1920 },
                         height: { ideal: 1080 }
                     }
-                };
-                cameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                });
                 video.srcObject = cameraStream;
                 await video.play();
 
-                // Kiểm tra thiết bị có hỗ trợ bật đèn Flash (torch) hay không
                 const track = cameraStream.getVideoTracks()[0];
                 if (track && typeof track.getCapabilities === 'function') {
                     const caps = track.getCapabilities();
-                    if (caps && caps.torch) {
-                        torchBtn.classList.remove('hidden');
-                    }
+                    if (caps && caps.torch) torchBtn.classList.remove('hidden');
                 }
             } catch (err) {
                 console.warn("Không thể mở camera trực tiếp:", err);
-                errMsg.textContent = "Không thể mở camera trực tiếp (chưa cấp quyền hoặc bị hạn chế trong khung xem trước). Bạn hãy nhấn 'Mở Camera thiết bị' để chụp bằng camera máy.";
+                errMsg.textContent = "Không thể mở camera trực tiếp (chưa cấp quyền hoặc bị hạn chế). Bạn hãy nhấn 'Mở Camera thiết bị' để chụp bằng camera máy.";
                 errBox.classList.remove('hidden');
             }
         }
 
-        /**
-         * Tắt hoàn toàn luồng camera để giải phóng thiết bị
-         */
+        function switchCameraFacing() {
+            cameraFacingMode = cameraFacingMode === 'environment' ? 'user' : 'environment';
+            startLiveCamera();
+        }
+
+        async function toggleCameraTorch() {
+            if (!cameraStream) return;
+            const track = cameraStream.getVideoTracks()[0];
+            if (!track) return;
+            try {
+                cameraTorchEnabled = !cameraTorchEnabled;
+                await track.applyConstraints({ advanced: [{ torch: cameraTorchEnabled }] });
+                showToast(cameraTorchEnabled ? "Đã bật đèn Flash" : "Đã tắt đèn Flash");
+            } catch (_) {
+                showToast("Thiết bị không hỗ trợ điều khiển Flash.");
+            }
+        }
+
         function stopLiveCamera() {
             if (cameraStream) {
                 cameraStream.getTracks().forEach(track => {
@@ -2118,15 +1999,10 @@
                 cameraStream = null;
             }
             const video = document.getElementById('cameraVideo');
-            if (video) {
-                video.srcObject = null;
-            }
+            if (video) video.srcObject = null;
             cameraTorchEnabled = false;
         }
 
-        /**
-         * Đóng khung camera và quay về vùng ảnh đã nạp (hoặc vùng chọn ảnh ban đầu)
-         */
         function closeCameraView() {
             stopLiveCamera();
             pendingCameraPreviewDataUrl = null;
@@ -2135,37 +2011,22 @@
             const previewOverlay = document.getElementById('cameraPreviewOverlay');
             if (liveView) liveView.classList.remove('hidden');
             if (previewOverlay) previewOverlay.classList.add('hidden');
-            if (loadedImg) {
-                document.getElementById('imageEditorContainer').classList.remove('hidden');
-            } else {
-                document.getElementById('dropZone').classList.remove('hidden');
-            }
+            if (loadedImg) document.getElementById('imageEditorContainer').classList.remove('hidden');
+            else document.getElementById('dropZone').classList.remove('hidden');
         }
 
-        /**
-         * Hiển thị chế độ xem trước ảnh vừa chụp với 2 lựa chọn: Quét ảnh hoặc Chụp lại
-         */
         function showCameraPreview(dataUrl) {
             pendingCameraPreviewDataUrl = dataUrl;
             stopLiveCamera();
-            const dropZone = document.getElementById('dropZone');
-            const editorBox = document.getElementById('imageEditorContainer');
-            const camBox = document.getElementById('cameraContainer');
-            const liveView = document.getElementById('cameraLiveView');
-            const previewOverlay = document.getElementById('cameraPreviewOverlay');
+            document.getElementById('dropZone')?.classList.add('hidden');
+            document.getElementById('imageEditorContainer')?.classList.add('hidden');
+            document.getElementById('cameraContainer')?.classList.remove('hidden');
+            document.getElementById('cameraLiveView')?.classList.add('hidden');
             const previewImg = document.getElementById('cameraPreviewImage');
-
-            if (dropZone) dropZone.classList.add('hidden');
-            if (editorBox) editorBox.classList.add('hidden');
-            if (camBox) camBox.classList.remove('hidden');
-            if (liveView) liveView.classList.add('hidden');
             if (previewImg) previewImg.src = dataUrl;
-            if (previewOverlay) previewOverlay.classList.remove('hidden');
+            document.getElementById('cameraPreviewOverlay')?.classList.remove('hidden');
         }
 
-        /**
-         * Xác nhận quét ảnh từ màn hình xem trước
-         */
         function confirmCameraPreviewScan() {
             if (!pendingCameraPreviewDataUrl) {
                 showToast("Chưa có ảnh để quét, vui lòng chụp lại.");
@@ -2173,17 +2034,12 @@
             }
             const dataUrl = pendingCameraPreviewDataUrl;
             pendingCameraPreviewDataUrl = null;
-            const previewOverlay = document.getElementById('cameraPreviewOverlay');
-            const liveView = document.getElementById('cameraLiveView');
-            if (previewOverlay) previewOverlay.classList.add('hidden');
-            if (liveView) liveView.classList.remove('hidden');
-            document.getElementById('cameraContainer').classList.add('hidden');
+            document.getElementById('cameraPreviewOverlay')?.classList.add('hidden');
+            document.getElementById('cameraLiveView')?.classList.remove('hidden');
+            document.getElementById('cameraContainer')?.classList.add('hidden');
             loadImageFromDataUrl(dataUrl, true);
         }
 
-        /**
-         * Hủy ảnh xem trước và mở lại camera để chụp lại
-         */
         function retakeCameraPhoto() {
             pendingCameraPreviewDataUrl = null;
             const previewImg = document.getElementById('cameraPreviewImage');
@@ -2191,53 +2047,33 @@
             startLiveCamera();
         }
 
-        /**
-         * Chụp khung hình sắc nét từ camera trực tiếp rồi chuyển sang chế độ xem trước
-         */
         function captureFromCamera() {
             const video = document.getElementById('cameraVideo');
             if (!video || !video.videoWidth || !video.videoHeight) {
                 showToast("Camera chưa sẵn sàng, vui lòng đợi 1 giây rồi thử lại.");
                 return;
             }
-
             const snapCanvas = document.createElement('canvas');
             snapCanvas.width = video.videoWidth;
             snapCanvas.height = video.videoHeight;
-            const sCtx = snapCanvas.getContext('2d');
-            sCtx.drawImage(video, 0, 0, snapCanvas.width, snapCanvas.height);
-
-            const dataUrl = snapCanvas.toDataURL('image/jpeg', 0.94);
-            showCameraPreview(dataUrl);
+            snapCanvas.getContext('2d').drawImage(video, 0, 0, snapCanvas.width, snapCanvas.height);
+            showCameraPreview(snapCanvas.toDataURL('image/jpeg', 0.94));
         }
 
-        /**
-         * Kích hoạt ứng dụng Camera gốc của điện thoại (capture="environment")
-         */
         function triggerNativeCamera() {
             stopLiveCamera();
-            const camInput = document.getElementById('cameraFileInput');
-            if (camInput) camInput.click();
+            document.getElementById('cameraFileInput')?.click();
         }
 
-        /**
-         * Xử lý ảnh vừa chụp từ Camera gốc thiết bị (hiển thị xem trước để chọn Quét ảnh hoặc Chụp lại)
-         */
         function handleCameraFileSelect(event) {
             const file = event?.target?.files?.[0];
             if (file) {
                 const reader = new FileReader();
-                reader.onload = (e) => {
-                    showCameraPreview(e.target.result);
-                };
-                reader.onerror = () => {
-                    showToast("Lỗi khi đọc ảnh vừa chụp từ thiết bị.");
-                };
+                reader.onload = (e) => showCameraPreview(e.target.result);
+                reader.onerror = () => showToast("Lỗi khi đọc ảnh vừa chụp từ thiết bị.");
                 reader.readAsDataURL(file);
             }
-            if (event?.target) {
-                event.target.value = '';
-            }
+            if (event?.target) event.target.value = '';
         }
 
         function setOcrEngineMode(mode) {
@@ -2266,16 +2102,11 @@
         function onFilterSettingsChanged() {
             const slider = document.getElementById('ocrThresholdSlider');
             const valLabel = document.getElementById('ocrThresholdVal');
-            if (slider && valLabel) {
-                valLabel.textContent = `${slider.value}%`;
-            }
+            if (slider && valLabel) valLabel.textContent = `${slider.value}%`;
             cachedPreviewCanvas = null;
             drawCropCanvas();
         }
 
-        /**
-         * Gắn các sự kiện kéo-thả ảnh, dán ảnh (Ctrl+V) và khoanh vùng cắt bằng chuột/cảm ứng
-         */
         function setupImportDragAndPaste() {
             const dropZone = document.getElementById('dropZone');
             if (dropZone) {
@@ -2297,13 +2128,10 @@
 
                 dropZone.addEventListener('drop', (e) => {
                     const files = e.dataTransfer?.files;
-                    if (files && files.length > 0) {
-                        loadImageFromFile(files[0]);
-                    }
+                    if (files && files.length > 0) loadImageFromFile(files[0]);
                 });
             }
 
-            // Cho phép dán ảnh chụp màn hình trực tiếp bằng Ctrl+V
             window.addEventListener('paste', (e) => {
                 const items = e.clipboardData?.items;
                 if (!items) return;
@@ -2319,7 +2147,6 @@
                 }
             });
 
-            // Sự kiện khoanh vùng cắt (Crop) trên canvas bằng chuột và cảm ứng
             const canvas = document.getElementById('cropCanvas');
             if (!canvas) return;
 
@@ -2361,42 +2188,24 @@
                 }
             };
 
-            canvas.addEventListener('mousedown', (e) => {
-                e.preventDefault();
-                startCrop(e.clientX, e.clientY);
-            });
-            window.addEventListener('mousemove', (e) => {
-                if (isDraggingCrop) moveCrop(e.clientX, e.clientY);
-            });
+            canvas.addEventListener('mousedown', (e) => { e.preventDefault(); startCrop(e.clientX, e.clientY); });
+            window.addEventListener('mousemove', (e) => { if (isDraggingCrop) moveCrop(e.clientX, e.clientY); });
             window.addEventListener('mouseup', endCrop);
 
             canvas.addEventListener('touchstart', (e) => {
-                if (e.touches.length === 1) {
-                    e.preventDefault();
-                    startCrop(e.touches[0].clientX, e.touches[0].clientY);
-                }
+                if (e.touches.length === 1) { e.preventDefault(); startCrop(e.touches[0].clientX, e.touches[0].clientY); }
             }, { passive: false });
             canvas.addEventListener('touchmove', (e) => {
-                if (isDraggingCrop && e.touches.length === 1) {
-                    e.preventDefault();
-                    moveCrop(e.touches[0].clientX, e.touches[0].clientY);
-                }
+                if (isDraggingCrop && e.touches.length === 1) { e.preventDefault(); moveCrop(e.touches[0].clientX, e.touches[0].clientY); }
             }, { passive: false });
             canvas.addEventListener('touchend', endCrop);
             canvas.addEventListener('touchcancel', endCrop);
         }
 
-        /**
-         * Xử lý khi người dùng chọn tệp ảnh từ máy tính hoặc điện thoại
-         */
         function handleImageFileSelect(event) {
             const file = event?.target?.files?.[0];
-            if (file) {
-                loadImageFromFile(file, false);
-            }
-            if (event?.target) {
-                event.target.value = '';
-            }
+            if (file) loadImageFromFile(file, false);
+            if (event?.target) event.target.value = '';
         }
 
         function loadImageFromDataUrl(dataUrl, autoScan = false) {
@@ -2419,9 +2228,7 @@
                     showToast("Đã nạp ảnh! Khoanh gọn bảng tọa độ (X, Y, Chiều dài) rồi nhấn Quét.");
                 }
             };
-            img.onerror = () => {
-                showToast("Không thể đọc dữ liệu ảnh này, vui lòng thử lại.");
-            };
+            img.onerror = () => showToast("Không thể đọc dữ liệu ảnh này, vui lòng thử lại.");
             img.src = dataUrl;
         }
 
@@ -2432,12 +2239,8 @@
                 return;
             }
             const reader = new FileReader();
-            reader.onload = (e) => {
-                loadImageFromDataUrl(e.target.result, autoScan);
-            };
-            reader.onerror = () => {
-                showToast("Lỗi khi tải tệp ảnh từ thiết bị.");
-            };
+            reader.onload = (e) => loadImageFromDataUrl(e.target.result, autoScan);
+            reader.onerror = () => showToast("Lỗi khi tải tệp ảnh từ thiết bị.");
             reader.readAsDataURL(file);
         }
 
@@ -2454,9 +2257,6 @@
             drawCropCanvas();
         }
 
-        /**
-         * Vẽ ảnh gốc (hoặc ảnh đã lọc OCR nếu người dùng bật xem trước) lên canvas + khung khoanh vùng
-         */
         function drawCropCanvas() {
             const canvas = document.getElementById('cropCanvas');
             if (!canvas || !loadedImg) return;
@@ -2466,10 +2266,7 @@
             const rawW = isRotated ? loadedImg.height : loadedImg.width;
             const rawH = isRotated ? loadedImg.width : loadedImg.height;
 
-            const maxDisplayW = 900;
-            const maxDisplayH = 560;
-            const ratio = Math.min(1, maxDisplayW / rawW, maxDisplayH / rawH);
-
+            const ratio = Math.min(1, 900 / rawW, 560 / rawH);
             canvas.width = Math.round(rawW * ratio);
             canvas.height = Math.round(rawH * ratio);
 
@@ -2492,9 +2289,7 @@
                     const useEnhance = document.getElementById('enhanceFilterCheckbox')?.checked;
                     const removeLines = document.getElementById('removeLinesCheckbox')?.checked;
                     const cleanLevel = parseFloat(document.getElementById('ocrThresholdSlider')?.value) || 50;
-                    if (useEnhance) {
-                        applyRedBookGrayscaleFilter(tmp, cleanLevel, removeLines);
-                    }
+                    if (useEnhance) applyRedBookGrayscaleFilter(tmp, cleanLevel, removeLines);
                     cachedPreviewCanvas = tmp;
                 }
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2510,7 +2305,6 @@
                 ctx.restore();
             }
 
-            // Vẽ lớp phủ tối bên ngoài và khung sáng cho vùng được khoanh
             if (cropRect && cropRect.w > 4 && cropRect.h > 4) {
                 ctx.save();
                 ctx.fillStyle = 'rgba(15, 23, 42, 0.48)';
@@ -2527,16 +2321,12 @@
             }
         }
 
-        /**
-         * Tự động tìm khung chứa bảng tọa độ trên ảnh hiện tại (giúp loại bỏ phần bản vẽ thửa & nền dư)
-         */
         function autoDetectTableRegion() {
             const canvas = document.getElementById('cropCanvas');
             if (!canvas || !loadedImg) return;
 
             const tmp = document.createElement('canvas');
-            const maxW = 480;
-            const scale = Math.min(1, maxW / canvas.width);
+            const scale = Math.min(1, 480 / canvas.width);
             const w = Math.max(40, Math.round(canvas.width * scale));
             const h = Math.max(40, Math.round(canvas.height * scale));
             tmp.width = w;
@@ -2556,27 +2346,20 @@
                 gray[p] = g;
                 sum += g;
             }
-            const globalMean = sum / (w * h);
-            const darkThresh = globalMean - 26;
+            const darkThresh = (sum / (w * h)) - 26;
 
-            // Tính mật độ điểm mực đậm theo hàng & cột để định vị vùng bảng
             const rowHits = new Int32Array(h);
             const colHits = new Int32Array(w);
             for (let y = 2; y < h - 2; y++) {
                 const off = y * w;
                 for (let x = 2; x < w - 2; x++) {
                     if (gray[off + x] < darkThresh) {
-                        // Kiểm tra biên cục bộ để loại mảng tối trơn
                         const edge = Math.abs(gray[off + x + 1] - gray[off + x - 1]) + Math.abs(gray[off + w + x] - gray[off - w + x]);
-                        if (edge > 14) {
-                            rowHits[y]++;
-                            colHits[x]++;
-                        }
+                        if (edge > 14) { rowHits[y]++; colHits[x]++; }
                     }
                 }
             }
 
-            // Tìm đoạn liên tục lớn nhất theo cột và hàng có mật độ biên cao (khung bảng)
             const findBestSpan = (arr, minVal, maxGap) => {
                 let bestStart = 0, bestEnd = arr.length - 1, bestScore = 0;
                 let curStart = -1, lastGood = -1, curScore = 0;
@@ -2586,21 +2369,12 @@
                         lastGood = i;
                         curScore += arr[i];
                     } else if (curStart !== -1 && i - lastGood > maxGap) {
-                        if (curScore > bestScore) {
-                            bestScore = curScore;
-                            bestStart = curStart;
-                            bestEnd = lastGood;
-                        }
-                        curStart = -1;
-                        curScore = 0;
+                        if (curScore > bestScore) { bestScore = curScore; bestStart = curStart; bestEnd = lastGood; }
+                        curStart = -1; curScore = 0;
                     }
                 }
-                if (curStart !== -1 && curScore > bestScore) {
-                    bestScore = curScore;
-                    bestStart = curStart;
-                    bestEnd = lastGood;
-                }
-                return { start: bestStart, end: bestEnd, score: bestScore };
+                if (curStart !== -1 && curScore > bestScore) { bestScore = curScore; bestStart = curStart; bestEnd = lastGood; }
+                return { start: bestStart, end: bestEnd };
             };
 
             const maxRow = Math.max(...rowHits, 1);
@@ -2627,13 +2401,8 @@
             showToast("Đã tự động khoanh vùng bảng tọa độ! Bạn có thể kéo lại nếu cần rồi nhấn Quét.");
         }
 
-        /**
-         * Tự động phát hiện góc nghiêng nhỏ của bảng tọa độ (-7° đến +7°)
-         * bằng tối đa hóa năng lượng đạo hàm hình chiếu ngang (Horizontal Projection Profile)
-         */
         function detectSkewAngle(sourceCanvas) {
-            const maxW = 420;
-            const scale = Math.min(1, maxW / sourceCanvas.width);
+            const scale = Math.min(1, 420 / sourceCanvas.width);
             const w = Math.max(40, Math.round(sourceCanvas.width * scale));
             const h = Math.max(40, Math.round(sourceCanvas.height * scale));
 
@@ -2660,27 +2429,21 @@
                     const val = gray[row + x];
                     if (val < mean - 16) {
                         const gy = Math.abs(gray[row + w + x] - gray[row - w + x]);
-                        if (gy > 10 || val < mean - 32) {
-                            points.push(x - w / 2, y - h / 2);
-                        }
+                        if (gy > 10 || val < mean - 32) points.push(x - w / 2, y - h / 2);
                     }
                 }
             }
-
             if (points.length < 120) return 0;
 
             const scoreAngle = (deg) => {
                 const rad = deg * Math.PI / 180;
-                const sinA = Math.sin(rad);
-                const cosA = Math.cos(rad);
+                const sinA = Math.sin(rad), cosA = Math.cos(rad);
                 const bins = new Int32Array(h + 60);
                 const offset = Math.floor(h / 2) + 30;
-
                 for (let i = 0; i < points.length; i += 2) {
                     const ny = Math.round(points[i] * sinA + points[i + 1] * cosA) + offset;
                     if (ny >= 0 && ny < bins.length) bins[ny]++;
                 }
-
                 let energy = 0;
                 for (let i = 1; i < bins.length; i++) {
                     const diff = bins[i] - bins[i - 1];
@@ -2689,56 +2452,35 @@
                 return energy;
             };
 
-            let bestDeg = 0;
-            let bestScore = scoreAngle(0);
+            let bestDeg = 0, bestScore = scoreAngle(0);
             for (let deg = -7; deg <= 7; deg += 1) {
                 const s = scoreAngle(deg);
-                if (s > bestScore) {
-                    bestScore = s;
-                    bestDeg = deg;
-                }
+                if (s > bestScore) { bestScore = s; bestDeg = deg; }
             }
-
             const coarseBest = bestDeg;
             for (let deg = coarseBest - 0.75; deg <= coarseBest + 0.75; deg += 0.25) {
                 const s = scoreAngle(deg);
-                if (s > bestScore) {
-                    bestScore = s;
-                    bestDeg = deg;
-                }
+                if (s > bestScore) { bestScore = s; bestDeg = deg; }
             }
-
             return Math.abs(bestDeg) < 0.25 ? 0 : bestDeg;
         }
 
-        /**
-         * Bộ lọc ảnh xám mịn chuyên biệt cho Tesseract 5 LSTM trên phôi sổ đỏ / sổ hồng:
-         * 1) Chiết xuất kênh ưu tiên Đỏ để triệt tiêu hoa văn nền hồng/cam
-         * 2) Chuẩn hóa ánh sáng cục bộ (Flat-field Normalization dùng Integral Image của mean & std)
-         * 3) Đẩy nền hoa văn về trắng tinh #FFFFFF nhưng GIỮ NGUYÊN độ chuyển xám mịn trên viền chữ số
-         * 4) Xóa đường kẻ bảng thẳng ngang/dọc (bảo toàn giao điểm với nét chữ)
-         * 5) Tăng độ nét nhẹ (Unsharp Mask) giúp nhận diện dấu phẩy, 0, 3, 6, 8, 9 cực rõ
-         */
         function applyRedBookGrayscaleFilter(canvas, cleanLevel = 50, removeLines = true) {
-            const w = canvas.width;
-            const h = canvas.height;
+            const w = canvas.width, h = canvas.height;
             const ctx = canvas.getContext('2d');
             const imgData = ctx.getImageData(0, 0, w, h);
             const data = imgData.data;
             const total = w * h;
 
-            // Bước 1: Kênh xám ưu tiên Đỏ + xây dựng Integral Image của giá trị và bình phương giá trị
             const gray = new Float32Array(total);
             const intSum = new Float64Array(total);
             const intSq = new Float64Array(total);
 
             for (let y = 0; y < h; y++) {
-                let rowSum = 0;
-                let rowSq = 0;
+                let rowSum = 0, rowSq = 0;
                 const off = y * w;
                 for (let x = 0; x < w; x++) {
-                    const p = off + x;
-                    const idx = p * 4;
+                    const p = off + x, idx = p * 4;
                     const g = 0.78 * data[idx] + 0.16 * data[idx + 1] + 0.06 * data[idx + 2];
                     gray[p] = g;
                     rowSum += g;
@@ -2748,7 +2490,6 @@
                 }
             }
 
-            // Bước 2: Chuẩn hóa ánh sáng cục bộ + đẩy hoa văn phôi sổ đỏ về trắng mượt
             const winSize = Math.max(31, Math.min(85, Math.round(Math.min(w, h) / 8) | 1));
             const half = winSize >> 1;
             const whiteCut = Math.max(170, Math.min(235, 232 - cleanLevel * 0.52));
@@ -2757,67 +2498,41 @@
 
             const out = new Uint8Array(total);
             for (let y = 0; y < h; y++) {
-                const y1 = Math.max(0, y - half);
-                const y2 = Math.min(h - 1, y + half);
+                const y1 = Math.max(0, y - half), y2 = Math.min(h - 1, y + half);
                 const off = y * w;
                 for (let x = 0; x < w; x++) {
-                    const x1 = Math.max(0, x - half);
-                    const x2 = Math.min(w - 1, x + half);
+                    const x1 = Math.max(0, x - half), x2 = Math.min(w - 1, x + half);
                     const count = (x2 - x1 + 1) * (y2 - y1 + 1);
-
                     const pBR = y2 * w + x2;
-                    let s = intSum[pBR];
-                    let sq = intSq[pBR];
-                    if (x1 > 0) {
-                        const pBL = y2 * w + (x1 - 1);
-                        s -= intSum[pBL];
-                        sq -= intSq[pBL];
-                    }
-                    if (y1 > 0) {
-                        const pTR = (y1 - 1) * w + x2;
-                        s -= intSum[pTR];
-                        sq -= intSq[pTR];
-                    }
-                    if (x1 > 0 && y1 > 0) {
-                        const pTL = (y1 - 1) * w + (x1 - 1);
-                        s += intSum[pTL];
-                        sq += intSq[pTL];
-                    }
+                    let s = intSum[pBR], sq = intSq[pBR];
+                    if (x1 > 0) { const pBL = y2 * w + (x1 - 1); s -= intSum[pBL]; sq -= intSq[pBL]; }
+                    if (y1 > 0) { const pTR = (y1 - 1) * w + x2; s -= intSum[pTR]; sq -= intSq[pTR]; }
+                    if (x1 > 0 && y1 > 0) { const pTL = (y1 - 1) * w + (x1 - 1); s += intSum[pTL]; sq += intSq[pTL]; }
 
                     const mean = s / count;
                     const std = Math.sqrt(Math.max(0, sq / count - mean * mean));
-                    // Ước lượng độ sáng giấy nền (cao hơn mean để mực chữ không kéo nền tối xuống)
                     const bg = Math.min(255, Math.max(25, mean + 0.45 * std));
                     const norm = Math.min(255, (gray[off + x] / bg) * 242);
 
-                    if (norm >= whiteCut) {
-                        out[off + x] = 255;
-                    } else if (norm <= blackCut) {
-                        out[off + x] = 0;
-                    } else {
-                        out[off + x] = Math.round(((norm - blackCut) / span) * 255);
-                    }
+                    if (norm >= whiteCut) out[off + x] = 255;
+                    else if (norm <= blackCut) out[off + x] = 0;
+                    else out[off + x] = Math.round(((norm - blackCut) / span) * 255);
                 }
             }
 
-            // Bước 3: Xóa đường kẻ bảng ngang & dọc (chỉ trên vùng đã xoay thẳng, bảo toàn giao điểm với chữ)
             if (removeLines && w > 120 && h > 80) {
                 const minHLine = Math.max(50, Math.round(w * 0.14));
                 const minVLine = Math.max(40, Math.round(h * 0.14));
                 const inkThresh = 195;
                 const maskRemove = new Uint8Array(total);
 
-                // Đường kẻ ngang
                 for (let y = 0; y < h; y++) {
                     const rowOffset = y * w;
-                    let runStart = -1;
-                    let gap = 0;
+                    let runStart = -1, gap = 0;
                     for (let x = 0; x <= w; x++) {
                         const isInk = x < w && out[rowOffset + x] < inkThresh;
-                        if (isInk) {
-                            if (runStart === -1) runStart = x;
-                            gap = 0;
-                        } else {
+                        if (isInk) { if (runStart === -1) runStart = x; gap = 0; }
+                        else {
                             gap++;
                             if (runStart !== -1 && (gap > 3 || x === w)) {
                                 const runEnd = x - gap;
@@ -2832,23 +2547,18 @@
                                         }
                                     }
                                 }
-                                runStart = -1;
-                                gap = 0;
+                                runStart = -1; gap = 0;
                             }
                         }
                     }
                 }
 
-                // Đường kẻ dọc
                 for (let x = 0; x < w; x++) {
-                    let runStart = -1;
-                    let gap = 0;
+                    let runStart = -1, gap = 0;
                     for (let y = 0; y <= h; y++) {
                         const isInk = y < h && out[y * w + x] < inkThresh;
-                        if (isInk) {
-                            if (runStart === -1) runStart = y;
-                            gap = 0;
-                        } else {
+                        if (isInk) { if (runStart === -1) runStart = y; gap = 0; }
+                        else {
                             gap++;
                             if (runStart !== -1 && (gap > 3 || y === h)) {
                                 const runEnd = y - gap;
@@ -2863,19 +2573,15 @@
                                         }
                                     }
                                 }
-                                runStart = -1;
-                                gap = 0;
+                                runStart = -1; gap = 0;
                             }
                         }
                     }
                 }
 
-                for (let i = 0; i < total; i++) {
-                    if (maskRemove[i]) out[i] = 255;
-                }
+                for (let i = 0; i < total; i++) if (maskRemove[i]) out[i] = 255;
             }
 
-            // Bước 4: Tăng nét nhẹ (Unsharp Mask 3x3) giúp chữ số chụp hơi mờ trở nên sắc cạnh hơn
             const sharp = new Uint8Array(out);
             for (let y = 1; y < h - 1; y++) {
                 const row = y * w;
@@ -2895,73 +2601,11 @@
 
             for (let i = 0, p = 0; i < data.length; i += 4, p++) {
                 const v = sharp[p];
-                data[i] = v;
-                data[i + 1] = v;
-                data[i + 2] = v;
-                data[i + 3] = 255;
+                data[i] = v; data[i + 1] = v; data[i + 2] = v; data[i + 3] = 255;
             }
             ctx.putImageData(imgData, 0, 0);
         }
 
-        /**
-         * Bộ lọc nhị phân thích nghi Bradley (giữ làm phương án dự phòng cho ảnh quá tối/tương phản cực thấp)
-         */
-        function applyRedBookAdaptiveFilter(canvas, sensitivity = 0.12, removeLines = true) {
-            const w = canvas.width;
-            const h = canvas.height;
-            const ctx = canvas.getContext('2d');
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const data = imgData.data;
-            const total = w * h;
-
-            const gray = new Float32Array(total);
-            const intSum = new Float64Array(total);
-
-            for (let y = 0; y < h; y++) {
-                let rowSum = 0;
-                const off = y * w;
-                for (let x = 0; x < w; x++) {
-                    const p = off + x;
-                    const idx = p * 4;
-                    const g = 0.78 * data[idx] + 0.16 * data[idx + 1] + 0.06 * data[idx + 2];
-                    gray[p] = g;
-                    rowSum += g;
-                    intSum[p] = y === 0 ? rowSum : intSum[p - w] + rowSum;
-                }
-            }
-
-            const win = Math.max(25, Math.min(65, Math.round(Math.min(w, h) / 10) | 1));
-            const half = win >> 1;
-            const factor = 1.0 - sensitivity;
-
-            for (let y = 0; y < h; y++) {
-                const y1 = Math.max(0, y - half);
-                const y2 = Math.min(h - 1, y + half);
-                const off = y * w;
-                for (let x = 0; x < w; x++) {
-                    const x1 = Math.max(0, x - half);
-                    const x2 = Math.min(w - 1, x + half);
-                    const count = (x2 - x1 + 1) * (y2 - y1 + 1);
-
-                    let s = intSum[y2 * w + x2];
-                    if (x1 > 0) s -= intSum[y2 * w + (x1 - 1)];
-                    if (y1 > 0) s -= intSum[(y1 - 1) * w + x2];
-                    if (x1 > 0 && y1 > 0) s += intSum[(y1 - 1) * w + (x1 - 1)];
-
-                    const v = (gray[off + x] * count < s * factor) ? 0 : 255;
-                    const idx = (off + x) * 4;
-                    data[idx] = v;
-                    data[idx + 1] = v;
-                    data[idx + 2] = v;
-                    data[idx + 3] = 255;
-                }
-            }
-            ctx.putImageData(imgData, 0, 0);
-        }
-
-        /**
-         * Xây dựng canvas độ phân giải cao (có cắt vùng, tự xoay thẳng deskew, phóng nét, lọc nền & viền trắng)
-         */
         function buildProcessedOcrCanvas(options = {}) {
             const displayCanvas = document.getElementById('cropCanvas');
             const isRotated = (imgRotation === 90 || imgRotation === 270);
@@ -2989,9 +2633,6 @@
             }
 
             const mode = options.filterMode || 'grayscale';
-            // Phóng ảnh lên mức lý tưởng:
-            // - Chế độ ảnh màu gửi AI ('raw'): giữ độ nét cao tối đa 2400px cạnh dài để đọc rõ bảng đôi nhiều dòng nhỏ
-            // - Chế độ OCR cục bộ: chuẩn hóa bề rộng ~2000px để chữ số đạt chiều cao lý tưởng của Tesseract 5
             let scale = 1;
             if (mode === 'raw') {
                 const maxSide = Math.max(sw, sh);
@@ -3012,7 +2653,6 @@
             rCtx.imageSmoothingQuality = 'high';
             rCtx.drawImage(fullCanvas, sx, sy, sw, sh, 0, 0, innerW, innerH);
 
-            // Tự động xoay thẳng bảng nếu bị chụp nghiêng (-7° đến +7°)
             const shouldDeskew = options.deskew !== undefined
                 ? options.deskew
                 : (document.getElementById('autoDeskewCheckbox')?.checked ?? true);
@@ -3046,15 +2686,10 @@
                 ? options.cleanLevel
                 : (parseFloat(document.getElementById('ocrThresholdSlider')?.value) || 50);
 
-            if (mode === 'raw') {
-                // Giữ nguyên ảnh màu đã cắt & xoay thẳng (dùng cho Gemini AI Vision)
-            } else if (useEnhance && mode === 'binary') {
-                applyRedBookAdaptiveFilter(innerCanvas, options.sensitivity || 0.12, removeLines);
-            } else if (useEnhance) {
+            if (mode !== 'raw' && useEnhance) {
                 applyRedBookGrayscaleFilter(innerCanvas, cleanLevel, removeLines);
             }
 
-            // Thêm viền trắng 32px bao quanh giúp Tesseract không cắt sót chữ sát mép
             const pad = mode === 'raw' ? 0 : 32;
             const paddedCanvas = document.createElement('canvas');
             paddedCanvas.width = innerW + pad * 2;
@@ -3067,34 +2702,28 @@
             return paddedCanvas;
         }
 
-        /**
-         * Gọi API có cơ chế thử lại thông minh (exponential backoff) cho AI Gemini Vision
-         */
-        async function fetchWithRetry(url, options, maxRetries = 3) {
+        async function fetchWithRetry(url, options, maxRetries = 2) {
             let lastErr = null;
             for (let attempt = 0; attempt < maxRetries; attempt++) {
                 try {
                     const resp = await fetch(url, options);
                     if (resp.ok) return resp;
+                    const errBody = await resp.text().catch(() => '');
                     if (resp.status >= 400 && resp.status < 500 && resp.status !== 429) {
-                        const errBody = await resp.text().catch(() => '');
                         throw new Error(`HTTP ${resp.status}: ${errBody.slice(0, 180)}`);
                     }
-                    lastErr = new Error(`HTTP ${resp.status}`);
+                    lastErr = new Error(`HTTP ${resp.status}: ${errBody.slice(0, 120)}`);
                 } catch (err) {
                     lastErr = err;
                     if (String(err?.message || '').startsWith('HTTP 4')) throw err;
                 }
                 if (attempt < maxRetries - 1) {
-                    await new Promise(resolve => setTimeout(resolve, 1000 * Math.pow(2, attempt)));
+                    await new Promise(resolve => setTimeout(resolve, 900 * Math.pow(2, attempt)));
                 }
             }
             throw lastErr || new Error('Không thể kết nối máy chủ AI');
         }
 
-        /**
-         * Khởi tạo và tái sử dụng Tesseract.js v5 Worker với nhiều nguồn dữ liệu dự phòng (jsDelivr / ProjectNaptha)
-         */
         async function getOrCreateOcrWorker() {
             if (sharedOcrWorker) return sharedOcrWorker;
             const langSources = [
@@ -3107,27 +2736,20 @@
                 try {
                     const worker = await Tesseract.createWorker('eng', 1, {
                         langPath,
-                        logger: (m) => {
-                            if (activeOcrLogger) activeOcrLogger(m);
-                        }
+                        logger: (m) => { if (activeOcrLogger) activeOcrLogger(m); }
                     });
                     sharedOcrWorker = worker;
                     return worker;
                 } catch (err) {
                     lastErr = err;
-                    console.warn(`Không nạp được mô hình OCR từ ${langPath}:`, err);
                 }
             }
             throw lastErr || new Error('Không thể khởi tạo bộ quét OCR tại máy');
         }
 
-        /**
-         * Chấm điểm chất lượng danh sách đỉnh trích xuất để tự chọn lượt quét OCR chuẩn xác nhất
-         */
         function scoreParsedPoints(pts) {
             if (!Array.isArray(pts) || !pts.length) return 0;
             let score = pts.length * 10;
-
             const xs = pts.map(p => p.x).sort((a, b) => a - b);
             const ys = pts.map(p => p.y).sort((a, b) => a - b);
             const medX = xs[Math.floor(xs.length / 2)];
@@ -3140,27 +2762,22 @@
                     if (pts.length >= 2) {
                         const next = pts[(i + 1) % pts.length];
                         const dist = calcDistance(p, next);
-                        if (Math.abs(dist - p.docLen) <= Math.max(0.25, dist * 0.03)) {
-                            score += 6;
-                        }
+                        if (Math.abs(dist - p.docLen) <= Math.max(0.25, dist * 0.03)) score += 6;
                     }
                 }
-                if (Math.abs(p.x - medX) > 10000 || Math.abs(p.y - medY) > 10000) {
-                    score -= 8;
-                }
+                if (Math.abs(p.x - medX) > 10000 || Math.abs(p.y - medY) > 10000) score -= 8;
             }
             return score;
         }
 
         /**
-         * Quét bảng tọa độ bằng Gemini AI Vision (hỗ trợ cả bảng đơn & bảng đôi nhiều tọa độ):
-         * - Yêu cầu AI đọc NGUYÊN VĂN chính xác từng chữ số in trên bảng (không tự tính nhẩm hay sửa số)
-         * - Hỗ trợ dự phòng tự động giữa các phiên bản mô hình Gemini
-         * - Toàn bộ việc đảo chuẩn X↔Y, gộp đỉnh chuyển bảng/khép vòng và kiểm chứng - sửa lỗi chữ số
-         *   theo kích thước cạnh đều được xử lý bằng thuật toán toán học chính xác phía JS
+         * Quét bảng tọa độ qua Cloudflare Worker Proxy + Gemini AI Vision (hỗ trợ bảng đơn & bảng đôi):
+         * - Đọc nguyên văn từng dòng bảng trái -> bảng phải
+         * - Tự chuẩn hóa đảo cột X↔Y (6 chữ số Đông / 7 chữ số Bắc), gộp đỉnh trùng chuyển bảng & khép vòng
+         * - Tự kiểm chứng và sửa 1 chữ số đọc nhầm theo chiều dài cạnh (docLen)
          */
         async function runGeminiVisionScan(updateProgress, debugMetaEl) {
-            updateProgress(18, 'Đang chuẩn bị ảnh bảng tọa độ sắc nét gửi AI Gemini Vision...');
+            updateProgress(18, 'Đang chuẩn bị ảnh bảng tọa độ sắc nét gửi AI Gemini...');
             const rawCanvas = buildProcessedOcrCanvas({ filterMode: 'raw', deskew: false });
             const base64Data = rawCanvas.toDataURL('image/jpeg', 0.94).split(',')[1];
 
@@ -3183,7 +2800,7 @@ QUY TẮC BẮT BUỘC:
 
             const WORKER_PROXY_URL = "https://scanbh81-proxy.thekidgl.workers.dev/";
             const modelCandidates = [
-                'gemini-2.5-flash-preview-09-2025',
+                'gemini-3.5-flash-lite',
                 'gemini-3-flash-preview'
             ];
 
@@ -3237,9 +2854,7 @@ QUY TẮC BẮT BUỘC:
             for (let mIdx = 0; mIdx < modelCandidates.length; mIdx++) {
                 const modelName = modelCandidates[mIdx];
                 try {
-                    if (mIdx > 0) {
-                        updateProgress(52, `Đang thử mô hình AI dự phòng (${modelName})...`);
-                    }
+                    if (mIdx > 0) updateProgress(55, `Đang thử mô hình AI dự phòng (${modelName})...`);
                     const resp = await fetchWithRetry(WORKER_PROXY_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -3250,12 +2865,12 @@ QUY TẮC BẮT BUỘC:
                     break;
                 } catch (err) {
                     lastErr = err;
-                    console.warn(`Mô hình ${modelName} không khả dụng:`, err);
+                    console.warn(`Mô hình ${modelName} lỗi:`, err);
                 }
             }
 
             if (!json) {
-                throw lastErr || new Error('Không nhận được phản hồi từ AI Gemini');
+                throw new Error(`Không nhận được phản hồi từ AI Gemini (${lastErr?.message || 'lỗi không xác định'})`);
             }
 
             const parts = json?.candidates?.[0]?.content?.parts || [];
@@ -3263,7 +2878,7 @@ QUY TẮC BẮT BUỘC:
                 || parts.filter(p => typeof p.text === 'string' && !p.thought).pop()
                 || parts[parts.length - 1];
             const rawText = contentPart?.text || '';
-            updateProgress(85, 'Đang chuẩn hóa X↔Y, kiểm chứng hình học & nạp bảng đối chiếu...');
+            updateProgress(85, 'Đang chuẩn hóa X↔Y, gộp đỉnh trùng & kiểm chứng hình học...');
 
             document.getElementById('ocrRawPreviewWrap').classList.remove('hidden');
             document.getElementById('ocrRawPreview').textContent = rawText;
@@ -3293,6 +2908,7 @@ QUY TẮC BẮT BUỘC:
                 })
                 .filter(p => !isNaN(p.x) && !isNaN(p.y) && p.x > 0 && p.y > 0);
 
+            // Bước then chốt: tự động đảo chuẩn X↔Y (nếu X 6 chữ số & Y 7 chữ số), gộp đỉnh trùng & tự sửa lỗi chữ số
             const normalized = normalizeAndDeduplicatePoints(mappedPts);
             const verified = verifyAndRepairParcelGeometry(normalized.points);
             const validPts = verified.points;
@@ -3304,9 +2920,9 @@ QUY TẮC BẮT BUỘC:
             if (validPts.length > 0) {
                 draftPoints = validPts;
                 renderDraftTable();
-                const tags = [`AI Gemini (${usedModel.includes('2.5') ? '2.5' : '3'})`];
+                const tags = [`AI (${usedModel})`];
                 if (parsed?.isDoubleTable || validPts.length > 16) tags.push('Bảng đôi');
-                if (normalized.wasSwapped) tags.push('Tự chuẩn hóa X↔Y');
+                if (normalized.wasSwapped) tags.push('Tự đảo chuẩn X↔Y');
                 if (normalized.mergedCount > 0) tags.push(`Gộp ${normalized.mergedCount} đỉnh trùng`);
                 if (verified.repairedCount > 0) tags.push(`Tự sửa ${verified.repairedCount} số lỗi`);
                 if (verified.checkedEdges > 0) tags.push(`Khớp ${verified.matchedEdges}/${verified.checkedEdges} cạnh`);
@@ -3319,91 +2935,53 @@ QUY TẮC BẮT BUỘC:
             return false;
         }
 
-        /**
-         * Phát hiện khe trắng ngăn cách theo chiều dọc giữa 2 bảng song song (bảng đôi trái - phải)
-         * Trả về tọa độ pixel splitX nếu là bảng đôi, ngược lại trả về null
-         */
         function detectDoubleTableSplitX(canvas) {
-            const w = canvas.width;
-            const h = canvas.height;
+            const w = canvas.width, h = canvas.height;
             if (w < 300 || h < 120) return null;
-
-            const ctx = canvas.getContext('2d');
-            const data = ctx.getImageData(0, 0, w, h).data;
-
-            // Tính mật độ điểm mực theo từng cột X (bỏ 8% mép trên/dưới để tránh tiêu đề chung)
-            const yStart = Math.round(h * 0.08);
-            const yEnd = Math.round(h * 0.92);
+            const data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+            const yStart = Math.round(h * 0.08), yEnd = Math.round(h * 0.92);
             const colInk = new Float32Array(w);
             let totalInk = 0;
 
             for (let x = 0; x < w; x++) {
                 let ink = 0;
                 for (let y = yStart; y < yEnd; y += 2) {
-                    const idx = (y * w + x) * 4;
-                    if (data[idx] < 190) ink++;
+                    if (data[(y * w + x) * 4] < 190) ink++;
                 }
                 colInk[x] = ink;
                 totalInk += ink;
             }
-
             if (totalInk < 200) return null;
             const avgColInk = totalInk / w;
-
-            // Tìm khe trắng rộng nhất trong vùng giữa [36% .. 64%] chiều rộng ảnh
-            const xMin = Math.round(w * 0.36);
-            const xMax = Math.round(w * 0.64);
+            const xMin = Math.round(w * 0.36), xMax = Math.round(w * 0.64);
             const lowInkThresh = Math.max(2, avgColInk * 0.14);
 
-            let bestRunStart = -1;
-            let bestRunLen = 0;
-            let curStart = -1;
-
+            let bestRunStart = -1, bestRunLen = 0, curStart = -1;
             for (let x = xMin; x <= xMax; x++) {
                 if (colInk[x] <= lowInkThresh) {
                     if (curStart === -1) curStart = x;
-                } else {
-                    if (curStart !== -1) {
-                        const len = x - curStart;
-                        if (len > bestRunLen) {
-                            bestRunLen = len;
-                            bestRunStart = curStart;
-                        }
-                        curStart = -1;
-                    }
+                } else if (curStart !== -1) {
+                    const len = x - curStart;
+                    if (len > bestRunLen) { bestRunLen = len; bestRunStart = curStart; }
+                    curStart = -1;
                 }
             }
             if (curStart !== -1) {
                 const len = xMax - curStart + 1;
-                if (len > bestRunLen) {
-                    bestRunLen = len;
-                    bestRunStart = curStart;
-                }
+                if (len > bestRunLen) { bestRunLen = len; bestRunStart = curStart; }
             }
 
-            // Khe ngăn giữa 2 bảng cần rộng tối thiểu 1.2% bề rộng ảnh (ít nhất 10px)
-            const minGapPx = Math.max(10, Math.round(w * 0.012));
-            if (bestRunLen < minGapPx || bestRunStart < 0) return null;
-
+            if (bestRunLen < Math.max(10, Math.round(w * 0.012)) || bestRunStart < 0) return null;
             const splitX = Math.round(bestRunStart + bestRunLen / 2);
-
-            // Đảm bảo cả nửa trái và nửa phải đều chứa bảng số đáng kể (>20% tổng lượng mực mỗi bên)
-            let leftInk = 0;
-            let rightInk = 0;
+            let leftInk = 0, rightInk = 0;
             for (let x = 0; x < splitX; x++) leftInk += colInk[x];
             for (let x = splitX; x < w; x++) rightInk += colInk[x];
-
             if (leftInk / totalInk < 0.22 || rightInk / totalInk < 0.22) return null;
             return splitX;
         }
 
-        /**
-         * Cắt một phần ngang của canvas (kèm viền trắng 28px cho Tesseract đọc sát mép tốt hơn)
-         */
         function sliceCanvasHorizontal(srcCanvas, xStart, xEnd) {
-            const sw = Math.max(1, xEnd - xStart);
-            const sh = srcCanvas.height;
-            const pad = 28;
+            const sw = Math.max(1, xEnd - xStart), sh = srcCanvas.height, pad = 28;
             const out = document.createElement('canvas');
             out.width = sw + pad * 2;
             out.height = sh + pad * 2;
@@ -3414,9 +2992,6 @@ QUY TẮC BẮT BUỘC:
             return out;
         }
 
-        /**
-         * Chạy nhận diện bảng tọa độ (ưu tiên AI Gemini Vision, tự động dự phòng sang OCR tại máy nếu lỗi mạng)
-         */
         async function runOcrScan() {
             if (!loadedImg || isOcrRunning) return;
 
@@ -3444,7 +3019,6 @@ QUY TẮC BẮT BUỘC:
 
             try {
                 let fallbackNotice = '';
-                // Nếu đang ở chế độ AI Gemini Vision: thử quét AI trước, nếu lỗi kết nối sẽ tự chuyển sang OCR tại máy
                 if (ocrEngineMode === 'gemini') {
                     try {
                         await runGeminiVisionScan(updateProgress, debugMetaEl);
@@ -3452,7 +3026,7 @@ QUY TẮC BẮT BUỘC:
                     } catch (aiErr) {
                         console.warn('AI Gemini Vision lỗi, tự chuyển sang OCR tại máy:', aiErr);
                         fallbackNotice = 'Dự phòng OCR Offline';
-                        showToast('AI Gemini tạm gián đoạn, đang tự động chuyển sang OCR tại máy...');
+                        showToast(`AI Gemini tạm gián đoạn (${aiErr?.message || aiErr}), đang chuyển sang OCR tại máy...`);
                         updateProgress(10, 'AI tạm gián đoạn — đang chuyển sang OCR tại máy...');
                     }
                 }
@@ -3466,21 +3040,17 @@ QUY TẮC BẮT BUỘC:
                         if (m.status === 'recognizing text') {
                             updateProgress(basePct + (m.progress || 0) * spanPct, label);
                         } else if (m.status && (m.status.includes('loading') || m.status.includes('initializing'))) {
-                            updateProgress(Math.max(8, basePct), 'Đang nạp mô hình nhận diện chữ số (chỉ tải lần đầu)...');
+                            updateProgress(Math.max(8, basePct), 'Đang nạp mô hình nhận diện chữ số...');
                         }
                     };
-
-                    // Chuyển sang PNG DataURL để truyền sang Web Worker ổn định tuyệt đối trên mọi trình duyệt
                     const pngDataUrl = canvas.toDataURL('image/png');
-
                     if (typeof Tesseract.createWorker === 'function') {
                         const worker = await getOrCreateOcrWorker();
-                        const params = {
+                        await worker.setParameters({
                             tessedit_pageseg_mode: String(psm),
                             preserve_interword_spaces: '1',
                             tessedit_char_whitelist: useWhitelist ? '0123456789., ' : ''
-                        };
-                        await worker.setParameters(params);
+                        });
                         const res = await worker.recognize(pngDataUrl, {}, { text: true, blocks: true });
                         return res?.data || { text: '' };
                     } else {
@@ -3492,7 +3062,6 @@ QUY TẮC BẮT BUỘC:
                 const baseClean = parseFloat(document.getElementById('ocrThresholdSlider')?.value) || 50;
                 const allowDoubleTable = document.getElementById('doubleTableCheckbox')?.checked ?? true;
 
-                // --- BƯỚC 1: Ảnh xám mịn chuẩn hóa sáng + Tự xoay thẳng + Xóa kẻ bảng ---
                 const canvasPass1 = buildProcessedOcrCanvas({ filterMode: 'grayscale', cleanLevel: baseClean });
                 const skewInfo = lastDetectedSkewDeg !== 0 ? `Đã xoay thẳng ${lastDetectedSkewDeg.toFixed(2)}°` : 'Ảnh đã thẳng';
                 const splitX = allowDoubleTable ? detectDoubleTableSplitX(canvasPass1) : null;
@@ -3504,20 +3073,14 @@ QUY TẮC BẮT BUỘC:
                 let confirmedDoubleTable = false;
 
                 if (splitX) {
-                    // --- KIỂM CHỨNG BẢNG ĐÔI: Chỉ chấp nhận tách đôi nếu CẢ NỬA TRÁI và NỬA PHẢI đều có >= 2 cặp (X, Y) hoàn chỉnh ---
-                    // (Tránh tuyệt đối việc cắt nhầm vào khe giữa cột X và cột Y của bảng đơn)
-                    if (debugMetaEl) debugMetaEl.textContent = `${skewInfo} • Kiểm tra bảng đôi tại X=${splitX}px...`;
-
                     const leftCanvas = sliceCanvasHorizontal(canvasPass1, 0, splitX);
                     const rightCanvas = sliceCanvasHorizontal(canvasPass1, splitX, canvasPass1.width);
-
-                    const leftData = await runSinglePass(leftCanvas, 6, false, 10, 26, 'Kiểm tra bảng đôi (1/2): Quét nửa bên trái...');
+                    const leftData = await runSinglePass(leftCanvas, 6, false, 10, 26, 'Quét bảng đôi (1/2): Nửa bên trái...');
                     const leftRes = parseVn2000FromOcrData(leftData);
 
                     if (leftRes.points.length >= 2) {
-                        const rightData = await runSinglePass(rightCanvas, 6, false, 36, 26, 'Kiểm tra bảng đôi (2/2): Quét nửa bên phải...');
+                        const rightData = await runSinglePass(rightCanvas, 6, false, 36, 26, 'Quét bảng đôi (2/2): Nửa bên phải...');
                         const rightRes = parseVn2000FromOcrData(rightData);
-
                         if (rightRes.points.length >= 2) {
                             confirmedDoubleTable = true;
                             bestResult = {
@@ -3532,47 +3095,24 @@ QUY TẮC BẮT BUỘC:
                 }
 
                 if (!confirmedDoubleTable) {
-                    if (debugMetaEl) debugMetaEl.textContent = `${skewInfo} • Quét nguyên khung bảng đơn (LSTM)...`;
-
-                    const data1 = await runSinglePass(canvasPass1, 6, false, 15, 32, 'Bước 1: Đang quét ảnh xám mịn (tối ưu Tesseract 5)...');
+                    const data1 = await runSinglePass(canvasPass1, 6, false, 15, 35, 'Bước 1: Đang quét ảnh xám mịn...');
                     bestResult = parseVn2000FromOcrData(data1);
                     bestScore = scoreParsedPoints(bestResult.points);
                     bestRawText = bestResult.reconstructedText || data1.text || '';
-                    bestMethod = 'Ảnh xám mịn (PSM 6)';
 
-                    // --- BƯỚC 2: Ảnh xám mịn + Khóa chỉ đọc số (PSM 6 + Whitelist) để tăng chuẩn xác chữ số ---
-                    const needPass2 = bestResult.points.length < 4 || bestResult.points.filter(p => typeof p.docLen === 'number').length < Math.ceil(bestResult.points.length * 0.6);
-                    if (needPass2) {
-                        const canvasPass2 = buildProcessedOcrCanvas({
-                            filterMode: 'grayscale',
-                            cleanLevel: Math.min(82, baseClean + 8)
-                        });
-                        const data2 = await runSinglePass(canvasPass2, 6, true, 48, 25, 'Bước 2: Đang quét tăng cường chuyên biệt cho chữ số...');
+                    if (bestResult.points.length < 4) {
+                        const canvasPass2 = buildProcessedOcrCanvas({ filterMode: 'grayscale', cleanLevel: Math.min(82, baseClean + 8) });
+                        const data2 = await runSinglePass(canvasPass2, 6, true, 52, 24, 'Bước 2: Quét tăng cường chữ số...');
                         const res2 = parseVn2000FromOcrData(data2);
                         const score2 = scoreParsedPoints(res2.points);
                         if (score2 > bestScore) {
-                            bestResult = res2;
-                            bestScore = score2;
+                            bestResult = res2; bestScore = score2;
                             bestRawText = res2.reconstructedText || data2.text || '';
                             bestMethod = 'Chuyên biệt chữ số (PSM 6)';
                         }
                     }
-
-                    // --- BƯỚC 3 (Dự phòng cho ảnh toàn trang chưa cắt hoặc ảnh tối): Chế độ tìm chữ rải rác (PSM 11) ---
-                    if (bestResult.points.length < 3) {
-                        const data3 = await runSinglePass(canvasPass1, 11, false, 74, 22, 'Bước 3: Đang dò tìm bảng tọa độ trên toàn ảnh (PSM 11)...');
-                        const res3 = parseVn2000FromOcrData(data3);
-                        const score3 = scoreParsedPoints(res3.points);
-                        if (score3 > bestScore) {
-                            bestResult = res3;
-                            bestScore = score3;
-                            bestRawText = res3.reconstructedText || data3.text || '';
-                            bestMethod = 'Dò toàn ảnh (PSM 11)';
-                        }
-                    }
                 }
 
-                // Chuẩn hóa X/Y, gộp đỉnh nối bảng/khép vòng và kiểm chứng - tự sửa sai số bằng chiều dài cạnh
                 const normalized = normalizeAndDeduplicatePoints(bestResult.points);
                 const verified = verifyAndRepairParcelGeometry(normalized.points);
                 const repairedPoints = verified.points;
@@ -3593,9 +3133,9 @@ QUY TẮC BẮT BUỘC:
                 if (repairedPoints.length > 0) {
                     draftPoints = repairedPoints;
                     renderDraftTable();
-                    showToast(`Đã đọc ${draftPoints.length} đỉnh${verified.checkedEdges ? ` (khớp ${verified.matchedEdges}/${verified.checkedEdges} cạnh)` : ''}! Hãy đối chiếu lại bảng.`);
+                    showToast(`Đã đọc ${draftPoints.length} đỉnh${verified.checkedEdges ? ` (khớp ${verified.matchedEdges}/${verified.checkedEdges} cạnh)` : ''}!`);
                 } else {
-                    showToast("Chưa lọc được cặp X, Y rõ ràng. Hãy nhấn '✦ Tìm bảng' hoặc kéo khoanh gọn bảng số rồi quét lại!");
+                    showToast("Chưa lọc được cặp X, Y rõ ràng. Hãy kéo khoanh gọn bảng số rồi quét lại!");
                 }
             } catch (err) {
                 console.error("Lỗi OCR chi tiết:", err);
@@ -3603,7 +3143,7 @@ QUY TẮC BẮT BUỘC:
                     try { await sharedOcrWorker.terminate(); } catch (_) {}
                     sharedOcrWorker = null;
                 }
-                showToast(`Lỗi bộ quét: ${err?.message || 'Không thể chạy OCR'}. Hãy thử lại hoặc kiểm tra kết nối mạng.`);
+                showToast(`Lỗi bộ quét: ${err?.message || 'Không thể chạy OCR'}.`);
             } finally {
                 isOcrRunning = false;
                 activeOcrLogger = null;
@@ -3613,12 +3153,8 @@ QUY TẮC BẮT BUỘC:
             }
         }
 
-        /**
-         * Gom một danh sách từ có tọa độ hộp (bbox) thành các hàng ngang từ trên xuống dưới
-         */
         function groupWordsIntoRowsText(wordsList) {
             if (!wordsList || !wordsList.length) return '';
-
             const heights = wordsList
                 .map(w => Math.max(1, (w.bbox.y1 || 0) - (w.bbox.y0 || 0)))
                 .filter(h => h >= 6 && h <= 220)
@@ -3638,13 +3174,7 @@ QUY TẮC BẮT BUỘC:
 
             const rows = [];
             for (const w of sorted) {
-                let matchedRow = null;
-                for (const row of rows) {
-                    if (Math.abs(w.cy - row.meanCy) <= rowTolerance) {
-                        matchedRow = row;
-                        break;
-                    }
-                }
+                let matchedRow = rows.find(row => Math.abs(w.cy - row.meanCy) <= rowTolerance);
                 if (matchedRow) {
                     matchedRow.items.push(w);
                     matchedRow.meanCy = (matchedRow.meanCy * (matchedRow.items.length - 1) + w.cy) / matchedRow.items.length;
@@ -3652,7 +3182,6 @@ QUY TẮC BẮT BUỘC:
                     rows.push({ meanCy: w.cy, items: [w] });
                 }
             }
-
             rows.sort((a, b) => a.meanCy - b.meanCy);
             return rows.map(row => {
                 row.items.sort((a, b) => a.x0 - b.x0);
@@ -3660,22 +3189,15 @@ QUY TẮC BẮT BUỘC:
             }).join('\n');
         }
 
-        /**
-         * Trích xuất toàn bộ danh sách từ kèm tọa độ bbox từ Tesseract v5
-         */
         function extractWordsWithBbox(ocrData) {
             const words = [];
             if (Array.isArray(ocrData?.words) && ocrData.words.length) {
-                for (const w of ocrData.words) {
-                    if (w?.text && w?.bbox) words.push(w);
-                }
+                for (const w of ocrData.words) if (w?.text && w?.bbox) words.push(w);
             } else if (Array.isArray(ocrData?.blocks)) {
                 for (const block of ocrData.blocks) {
                     for (const para of (block.paragraphs || [])) {
                         for (const line of (para.lines || [])) {
-                            for (const w of (line.words || [])) {
-                                if (w?.text && w?.bbox) words.push(w);
-                            }
+                            for (const w of (line.words || [])) if (w?.text && w?.bbox) words.push(w);
                         }
                     }
                 }
@@ -3683,20 +3205,12 @@ QUY TẮC BẮT BUỘC:
             return words;
         }
 
-        /**
-         * Tách bảng đôi (trái - phải) dựa trực tiếp trên tọa độ hộp chữ (bbox) của các con số tọa độ:
-         * Hoạt động chuẩn xác ngay cả khi 2 bảng lệch cao độ (như ảnh sổ đỏ chụp toàn màn hình)
-         */
         function tryParseDoubleTableByBbox(words) {
             if (!words || words.length < 12) return null;
-
-            // Tìm tất cả các token giống số tọa độ 6-7 chữ số (có hoặc chưa có dấu chấm/phẩy)
             const coordWords = words.filter(w => {
-                const cleaned = (w.text || '').replace(/[^0-9.,]/g, '');
-                const digitsOnly = cleaned.replace(/[.,]/g, '');
+                const digitsOnly = (w.text || '').replace(/[^0-9]/g, '');
                 return digitsOnly.length >= 6 && digitsOnly.length <= 10;
             });
-
             if (coordWords.length < 8) return null;
 
             const minX = Math.min(...coordWords.map(w => w.bbox.x0));
@@ -3704,41 +3218,28 @@ QUY TẮC BẮT BUỘC:
             const span = maxX - minX;
             if (span < 180) return null;
 
-            // Tìm khoảng trống lớn nhất giữa các cụm cột tọa độ trong vùng giữa [35% .. 65%] bề rộng bảng
-            const midLeft = minX + span * 0.35;
-            const midRight = minX + span * 0.65;
-            const intervals = coordWords
-                .map(w => ({ a: w.bbox.x0, b: w.bbox.x1 }))
-                .sort((p, q) => p.a - q.a);
+            const midLeft = minX + span * 0.35, midRight = minX + span * 0.65;
+            const intervals = coordWords.map(w => ({ a: w.bbox.x0, b: w.bbox.x1 })).sort((p, q) => p.a - q.a);
 
-            let bestGapStart = -1;
-            let bestGapWidth = 0;
-            let curMaxEnd = intervals[0].b;
-
+            let bestGapStart = -1, bestGapWidth = 0, curMaxEnd = intervals[0].b;
             for (let i = 1; i < intervals.length; i++) {
                 if (intervals[i].a > curMaxEnd) {
                     const gapCenter = (curMaxEnd + intervals[i].a) / 2;
                     const gapWidth = intervals[i].a - curMaxEnd;
                     if (gapCenter >= midLeft && gapCenter <= midRight && gapWidth > bestGapWidth) {
-                        bestGapWidth = gapWidth;
-                        bestGapStart = curMaxEnd;
+                        bestGapWidth = gapWidth; bestGapStart = curMaxEnd;
                     }
                 }
                 if (intervals[i].b > curMaxEnd) curMaxEnd = intervals[i].b;
             }
-
             if (bestGapStart < 0 || bestGapWidth < span * 0.04) return null;
 
             const splitX = bestGapStart + bestGapWidth / 2;
-            const leftWords = words.filter(w => ((w.bbox.x0 + w.bbox.x1) / 2) < splitX);
-            const rightWords = words.filter(w => ((w.bbox.x0 + w.bbox.x1) / 2) >= splitX);
-
-            const leftText = groupWordsIntoRowsText(leftWords);
-            const rightText = groupWordsIntoRowsText(rightWords);
+            const leftText = groupWordsIntoRowsText(words.filter(w => ((w.bbox.x0 + w.bbox.x1) / 2) < splitX));
+            const rightText = groupWordsIntoRowsText(words.filter(w => ((w.bbox.x0 + w.bbox.x1) / 2) >= splitX));
             const leftPts = parseVn2000FromText(leftText);
             const rightPts = parseVn2000FromText(rightText);
 
-            // Chỉ chấp nhận tách đôi nếu CẢ bảng trái và bảng phải đều cho >= 2 cặp (X, Y) hoàn chỉnh
             if (leftPts.length >= 2 && rightPts.length >= 2) {
                 return {
                     points: [...leftPts, ...rightPts],
@@ -3748,51 +3249,29 @@ QUY TẮC BẮT BUỘC:
             return null;
         }
 
-        /**
-         * Phân tích kết quả OCR kết hợp cả tách bảng đôi theo bbox, gom dòng bbox và văn bản thô để lấy kết quả đầy đủ nhất
-         */
         function parseVn2000FromOcrData(ocrData) {
             const words = extractWordsWithBbox(ocrData);
             const allowDouble = document.getElementById('doubleTableCheckbox')?.checked ?? true;
             const doubleRes = allowDouble ? tryParseDoubleTableByBbox(words) : null;
-
             const bboxText = words.length ? groupWordsIntoRowsText(words) : '';
             const rawText = ocrData?.text || '';
 
             const candidates = [];
-            if (doubleRes && doubleRes.points.length > 0) {
-                candidates.push(doubleRes);
-            }
-            if (bboxText) {
-                candidates.push({ points: parseVn2000FromText(bboxText), reconstructedText: bboxText });
-            }
-            if (rawText) {
-                candidates.push({ points: parseVn2000FromText(rawText), reconstructedText: rawText });
-            }
+            if (doubleRes && doubleRes.points.length > 0) candidates.push(doubleRes);
+            if (bboxText) candidates.push({ points: parseVn2000FromText(bboxText), reconstructedText: bboxText });
+            if (rawText) candidates.push({ points: parseVn2000FromText(rawText), reconstructedText: rawText });
 
             let best = { points: [], reconstructedText: rawText || bboxText || '' };
             let bestScore = -1;
             for (const cand of candidates) {
                 const s = scoreParsedPoints(cand.points);
-                if (s > bestScore) {
-                    bestScore = s;
-                    best = cand;
-                }
+                if (s > bestScore) { bestScore = s; best = cand; }
             }
             return best;
         }
 
-        /**
-         * Bộ phân tích thông minh trích xuất tọa độ VN-2000 (X, Y) và Chiều dài cạnh (m):
-         * - Chỉ sửa lỗi ký tự giống số trên các cụm có cấu trúc số (không làm hỏng chữ tiếng Việt)
-         * - Tự ghép số thập phân bị khoảng trắng chen giữa (VD: "1553422 03" -> "1553422.03", "5 00" -> "5.00")
-         * - Tự gỡ chữ số "1" thừa ở đầu/cuối do OCR đọc dính đường kẻ dọc của bảng
-         * - Tự khôi phục dấu thập phân của Chiều dài cạnh dựa trên khoảng cách tính từ tọa độ (X, Y)
-         */
         function parseVn2000FromText(rawText) {
             if (!rawText) return [];
-
-            // Sửa ký tự hay nhầm với chữ số CHỈ trong các token chủ yếu chứa chữ số
             const sanitizeLine = (line) => {
                 const fixedTokens = line
                     .replace(/\|/g, ' ')
@@ -3801,7 +3280,6 @@ QUY TẮC BẮT BUỘC:
                         if (!tok) return '';
                         const digitCount = (tok.match(/\d/g) || []).length;
                         if (digitCount === 0) return '';
-                        // Chỉ sửa nếu ít nhất 50% ký tự là số hoặc là chuỗi số có dấu chấm/phẩy
                         if (digitCount / tok.length >= 0.5) {
                             return tok
                                 .replace(/[oOdDqQ]/g, '0')
@@ -3816,38 +3294,19 @@ QUY TẮC BẮT BUỘC:
                     })
                     .filter(Boolean);
 
-                // Ghép số thập phân bị tách bởi khoảng trắng (VD: "1553422." "03", "1553422" "03", "5" "00")
                 const merged = [];
                 for (let i = 0; i < fixedTokens.length; i++) {
                     const cur = fixedTokens[i].replace(/[^0-9.]/g, '');
                     const next = (fixedTokens[i + 1] || '').replace(/[^0-9.]/g, '');
-
                     if (!cur) continue;
-
-                    // Trường hợp "1553422." + "03"
-                    if (cur.endsWith('.') && /^\d{1,3}$/.test(next)) {
-                        merged.push(cur + next);
-                        i++;
-                        continue;
-                    }
-                    // Trường hợp "1553422" (6-7 số) + "03" (đúng 2 số thập phân)
-                    if (/^\d{6,7}$/.test(cur) && /^\d{2}$/.test(next)) {
-                        merged.push(`${cur}.${next}`);
-                        i++;
-                        continue;
-                    }
-                    // Trường hợp chiều dài ở cuối dòng bị tách dấu phẩy: "5" + "00" hoặc "15" + "30"
-                    if (/^\d{1,4}$/.test(cur) && /^\d{2}$/.test(next) && i >= fixedTokens.length - 2) {
-                        merged.push(`${cur}.${next}`);
-                        i++;
-                        continue;
-                    }
+                    if (cur.endsWith('.') && /^\d{1,3}$/.test(next)) { merged.push(cur + next); i++; continue; }
+                    if (/^\d{6,7}$/.test(cur) && /^\d{2}$/.test(next)) { merged.push(`${cur}.${next}`); i++; continue; }
+                    if (/^\d{1,4}$/.test(cur) && /^\d{2}$/.test(next) && i >= fixedTokens.length - 2) { merged.push(`${cur}.${next}`); i++; continue; }
                     merged.push(cur);
                 }
                 return merged;
             };
 
-            // Chuẩn hóa token số (chỉ giữ dấu chấm thập phân cuối cùng nếu OCR tạo thừa dấu chấm)
             const normalizeNumericToken = (tok) => {
                 if (!tok) return null;
                 let clean = tok.replace(/^\.+|\.+$/g, '');
@@ -3858,70 +3317,40 @@ QUY TẮC BẮT BUỘC:
                     clean = dotParts.join('') + '.' + dec;
                 }
                 const val = parseFloat(clean);
-                if (isNaN(val)) return null;
-                return {
-                    raw: clean,
-                    val: val,
-                    hasDot: clean.includes('.')
-                };
+                return isNaN(val) ? null : { raw: clean, val, hasDot: clean.includes('.') };
             };
 
-            // Nhận diện giá trị X hợp lệ (kể cả khi bị dính vạch kẻ bảng thành 1 ở đầu, mất dấu phẩy, hoặc dấu phẩy đọc nhầm thành 1)
             const tryParseX = (num) => {
                 let raw = num.raw;
-                // Gỡ chữ số "1" thừa ở cuối do dính vạch kẻ dọc sau 2 số thập phân (VD: 1553422.031 -> 1553422.03)
-                if (num.hasDot && /\.\d{2}1$/.test(raw)) {
-                    raw = raw.slice(0, -1);
-                }
+                if (num.hasDot && /\.\d{2}1$/.test(raw)) raw = raw.slice(0, -1);
                 let v = parseFloat(raw);
                 const intPart = raw.split('.')[0];
-
                 if (!num.hasDot && intPart.length === 9 && v >= 90000000 && v <= 265000000) v /= 100;
                 if (v >= 900000 && v <= 2650000) return v;
-
-                // Dấu phẩy "," bị OCR đọc nhầm thành "1" (VD: 1553422,03 -> 1553422103)
                 if (!num.hasDot && intPart.length === 10 && intPart[7] === '1') {
                     const fixed = parseFloat(`${intPart.slice(0, 7)}.${intPart.slice(8)}`);
                     if (fixed >= 900000 && fixed <= 2650000) return fixed;
                 }
-
-                // Xử lý dính đường kẻ dọc "1" hoặc "7" ở đầu (VD: 11553422.03 -> 1553422.03)
                 if (intPart.length === 8 && (intPart.startsWith('1') || intPart.startsWith('7'))) {
                     const stripped = parseFloat(raw.slice(1));
-                    if (stripped >= 900000 && stripped <= 2650000) return stripped;
-                }
-                if (!num.hasDot && intPart.length === 10 && (intPart.startsWith('1') || intPart.startsWith('7'))) {
-                    const stripped = parseFloat(raw.slice(1)) / 100;
                     if (stripped >= 900000 && stripped <= 2650000) return stripped;
                 }
                 return null;
             };
 
-            // Nhận diện giá trị Y hợp lệ (kể cả khi dính vạch kẻ bảng ở đầu/cuối, mất dấu phẩy, hoặc dấu phẩy đọc nhầm thành 1)
             const tryParseY = (num) => {
                 let raw = num.raw;
-                if (num.hasDot && /\.\d{2}1$/.test(raw)) {
-                    raw = raw.slice(0, -1);
-                }
+                if (num.hasDot && /\.\d{2}1$/.test(raw)) raw = raw.slice(0, -1);
                 let v = parseFloat(raw);
                 const intPart = raw.split('.')[0];
-
                 if (!num.hasDot && intPart.length === 8 && v >= 15000000 && v <= 95000000) v /= 100;
                 if (v >= 150000 && v <= 950000) return v;
-
-                // Dấu phẩy "," bị OCR đọc nhầm thành "1" (VD: 443538,27 -> 443538127)
                 if (!num.hasDot && intPart.length === 9 && intPart[6] === '1') {
                     const fixed = parseFloat(`${intPart.slice(0, 6)}.${intPart.slice(7)}`);
                     if (fixed >= 150000 && fixed <= 950000) return fixed;
                 }
-
-                // Xử lý dính đường kẻ dọc "1" hoặc "7" ở đầu (VD: 1443538.27 -> 443538.27)
                 if (intPart.length === 7 && (intPart.startsWith('1') || intPart.startsWith('7'))) {
                     const stripped = parseFloat(raw.slice(1));
-                    if (stripped >= 150000 && stripped <= 950000) return stripped;
-                }
-                if (!num.hasDot && intPart.length === 9 && (intPart.startsWith('1') || intPart.startsWith('7'))) {
-                    const stripped = parseFloat(raw.slice(1)) / 100;
                     if (stripped >= 150000 && stripped <= 950000) return stripped;
                 }
                 return null;
@@ -3931,170 +3360,87 @@ QUY TẮC BẮT BUỘC:
             const leftColResults = [];
             const rightColResults = [];
 
-            // Hàm trích xuất một hoặc nhiều cụm (id, X, Y, docLen) trên cùng một dòng ngang (hỗ trợ cả bảng đơn & bảng đôi)
             for (const line of lines) {
                 const tokens = sanitizeLine(line);
                 if (tokens.length < 2) continue;
-
                 const nums = tokens.map(normalizeNumericToken).filter(Boolean);
                 const lineMatches = [];
                 let idx = 0;
 
                 while (idx < nums.length) {
-                    let foundX = null;
-                    let foundY = null;
-                    let xIndex = -1;
-                    let yIndex = -1;
-                    let idCandidate = null;
-
-                    // Quét tìm cặp (X, Y) tiếp theo trên dòng (chấp nhận cả thứ tự X trước Y lẫn Y trước X bị đảo cột)
-                    let scan = idx;
+                    let foundX = null, foundY = null, xIndex = -1, yIndex = -1, idCandidate = null, scan = idx;
                     while (scan < nums.length && (foundX === null || foundY === null)) {
                         const n = nums[scan];
                         if (foundX === null) {
                             const xVal = tryParseX(n);
-                            if (xVal !== null) {
-                                foundX = xVal;
-                                xIndex = scan;
-                                scan++;
-                                continue;
-                            }
+                            if (xVal !== null) { foundX = xVal; xIndex = scan; scan++; continue; }
                         }
                         if (foundY === null) {
                             const yVal = tryParseY(n);
-                            if (yVal !== null) {
-                                foundY = yVal;
-                                yIndex = scan;
-                                scan++;
-                                continue;
-                            }
+                            if (yVal !== null) { foundY = yVal; yIndex = scan; scan++; continue; }
                         }
-                        // Nếu trước cặp (X, Y) có số nguyên nhỏ (1..500) -> đó là số hiệu đỉnh (STT)
                         if (foundX === null && foundY === null && !n.hasDot && n.val >= 1 && n.val <= 500) {
                             idCandidate = Math.round(n.val);
                         }
                         scan++;
                     }
-
                     if (foundX === null || foundY === null) break;
 
                     const coordEndIdx = Math.max(xIndex, yIndex);
-                    let lenCandidate = null;
-                    let nextStartIdx = coordEndIdx + 1;
+                    let lenCandidate = null, nextStartIdx = coordEndIdx + 1;
 
-                    // Tìm cột Chiều dài cạnh (m) nằm ngay BÊN PHẢI cặp tọa độ (dừng lại nếu gặp số tọa độ của bảng thứ 2)
                     for (let k = coordEndIdx + 1; k < nums.length; k++) {
                         const n = nums[k];
-                        if (tryParseX(n) !== null || tryParseY(n) !== null) {
-                            nextStartIdx = k;
-                            break;
-                        }
-                        // Nếu ngay sau số này là tọa độ của bảng thứ 2 và số này là số nguyên nhỏ không dấu chấm -> đó là STT của bảng 2
+                        if (tryParseX(n) !== null || tryParseY(n) !== null) { nextStartIdx = k; break; }
                         const nextNum = nums[k + 1];
                         const looksLikeNextRowId = !n.hasDot && n.val >= 1 && n.val <= 500
                             && nextNum && (tryParseX(nextNum) !== null || tryParseY(nextNum) !== null);
-                        if (looksLikeNextRowId) {
-                            nextStartIdx = k;
-                            break;
-                        }
-                        if (n.val >= 0.05 && n.val <= 99999) {
-                            lenCandidate = n;
-                            nextStartIdx = k + 1;
-                            break;
-                        }
+                        if (looksLikeNextRowId) { nextStartIdx = k; break; }
+                        if (n.val >= 0.05 && n.val <= 99999) { lenCandidate = n; nextStartIdx = k + 1; break; }
                     }
 
                     lineMatches.push({
                         id: idCandidate,
                         x: Number(foundX.toFixed(2)),
                         y: Number(foundY.toFixed(2)),
-                        docLen: (lenCandidate && lenCandidate.hasDot && lenCandidate.val < 10000)
-                            ? Number(lenCandidate.val.toFixed(2))
-                            : null,
+                        docLen: (lenCandidate && lenCandidate.hasDot && lenCandidate.val < 10000) ? Number(lenCandidate.val.toFixed(2)) : null,
                         _rawLenCand: lenCandidate
                     });
-
                     idx = nextStartIdx;
                 }
 
                 if (lineMatches.length >= 2) {
-                    // Dòng chứa 2 cặp tọa độ song song (bảng đôi) -> tách riêng cột trái và cột phải
                     leftColResults.push(lineMatches[0]);
-                    for (let m = 1; m < lineMatches.length; m++) {
-                        rightColResults.push(lineMatches[m]);
-                    }
+                    for (let m = 1; m < lineMatches.length; m++) rightColResults.push(lineMatches[m]);
                 } else if (lineMatches.length === 1) {
                     leftColResults.push(lineMatches[0]);
                 }
             }
 
             const results = [...leftColResults, ...rightColResults];
-
-            // Fallback: nếu OCR xếp toàn bộ cột X rồi mới tới cột Y ở các dòng tách rời
-            if (results.length === 0) {
-                const allNums = sanitizeLine(rawText.replace(/\r?\n/g, ' '))
-                    .map(normalizeNumericToken)
-                    .filter(Boolean);
-                const xs = [];
-                const ys = [];
-                for (const n of allNums) {
-                    const xv = tryParseX(n);
-                    const yv = tryParseY(n);
-                    if (xv !== null && yv === null) xs.push(xv);
-                    else if (yv !== null) ys.push(yv);
-                }
-                const pairCount = Math.min(xs.length, ys.length);
-                for (let i = 0; i < pairCount; i++) {
-                    results.push({
-                        x: Number(xs[i].toFixed(2)),
-                        y: Number(ys[i].toFixed(2)),
-                        docLen: null,
-                        _rawLenCand: null
-                    });
-                }
-            }
-
-            // Hậu xử lý thông minh cho Chiều dài cạnh:
-            // Đối chiếu ứng viên chiều dài (khi OCR mất dấu phẩy như 500 -> 5.00, 1500 -> 15.00, 530 -> 5.30) với khoảng cách tính toán từ (X, Y)
             if (results.length >= 2) {
                 for (let i = 0; i < results.length; i++) {
-                    const cur = results[i];
-                    const next = results[(i + 1) % results.length];
+                    const cur = results[i], next = results[(i + 1) % results.length];
                     const calcLen = calcDistance(cur, next);
                     const cand = cur._rawLenCand;
-
                     if (cur.docLen === null && cand) {
                         const v = cand.val;
-                        if (Math.abs(v - calcLen) <= Math.max(0.35, calcLen * 0.05)) {
-                            cur.docLen = Number(v.toFixed(2));
-                        } else if (Math.abs(v / 100 - calcLen) <= Math.max(0.35, calcLen * 0.05)) {
-                            cur.docLen = Number((v / 100).toFixed(2));
-                        } else if (Math.abs(v / 10 - calcLen) <= Math.max(0.35, calcLen * 0.05)) {
-                            cur.docLen = Number((v / 10).toFixed(2));
-                        } else if (v >= 0.1 && v < 10000) {
-                            cur.docLen = Number(v.toFixed(2));
-                        }
-                    } else if (cur.docLen !== null && calcLen > 0) {
-                        // Trường hợp dấu chấm bị đọc nhầm vị trí (VD: 50.0 thay vì 5.00)
-                        if (Math.abs(cur.docLen - calcLen) > 1.0 && Math.abs(cur.docLen / 10 - calcLen) <= 0.25) {
-                            cur.docLen = Number((cur.docLen / 10).toFixed(2));
-                        }
+                        if (Math.abs(v - calcLen) <= Math.max(0.35, calcLen * 0.05)) cur.docLen = Number(v.toFixed(2));
+                        else if (Math.abs(v / 100 - calcLen) <= Math.max(0.35, calcLen * 0.05)) cur.docLen = Number((v / 100).toFixed(2));
+                        else if (Math.abs(v / 10 - calcLen) <= Math.max(0.35, calcLen * 0.05)) cur.docLen = Number((v / 10).toFixed(2));
                     }
                     delete cur._rawLenCand;
                 }
             } else {
                 results.forEach(r => delete r._rawLenCand);
             }
-
             return results;
         }
 
         /**
-         * Chuẩn hóa toàn bộ danh sách điểm trích xuất từ ảnh (bảng đơn & bảng đôi):
-         * 1) Khôi phục dấu chấm thập phân nếu số 8-9 chữ số bị mất dấu thập phân (VD: 155342203 -> 1553422.03)
-         * 2) Tự động đảo chuẩn X ↔ Y nếu sổ đỏ in cột X là 6 chữ số (Đông) và cột Y là 7 chữ số (Bắc)
-         * 3) Gỡ đỉnh khép vòng bị lặp (kể cả khi bị lẫn vào giữa bảng), sắp xếp lại nếu 2 bảng đọc xen kẽ
-         * 4) Gộp đỉnh trùng chuyển bảng (VD: đỉnh 18 cuối bảng trái & đầu bảng phải)
+         * Chuẩn hóa toàn bộ danh sách điểm (bảng đơn & bảng đôi):
+         * 1) Tự động đảo chuẩn X ↔ Y khi sổ đỏ in cột X là 6 chữ số (Đông) & cột Y là 7 chữ số (Bắc)
+         * 2) Gỡ đỉnh khép vòng bị lặp ở cuối bảng & gộp đỉnh trùng chuyển bảng (VD: đỉnh 18)
          */
         function normalizeAndDeduplicatePoints(rawPts) {
             if (!Array.isArray(rawPts) || !rawPts.length) {
@@ -4112,7 +3458,6 @@ QUY TẮC BẮT BUỘC:
             const normalized = rawPts.map(p => {
                 let x = fixMissingDecimal(Number(p.x));
                 let y = fixMissingDecimal(Number(p.y));
-                // Nếu x nằm trong dải Đông (6 chữ số: 150k-950k) và y nằm trong dải Bắc (7 chữ số: 900k-2.65M) -> đảo về đúng VN-2000
                 if (x >= 150000 && x <= 950000 && y >= 900000 && y <= 2650000) {
                     const tmp = x;
                     x = y;
@@ -4131,7 +3476,6 @@ QUY TẮC BẮT BUỘC:
             let working = [...normalized];
             let mergedCount = 0;
 
-            // Bước 1: Loại bỏ đỉnh khép vòng ở cuối danh sách (VD: đỉnh 1 ở cuối bảng phải trùng với đỉnh 1 đầu tiên)
             if (working.length >= 3) {
                 const first = working[0];
                 const last = working[working.length - 1];
@@ -4139,16 +3483,12 @@ QUY TẮC BẮT BUỘC:
                 const sameAsFirstId = first.id !== null && last.id !== null && first.id === last.id;
                 if (closingDist <= 0.15 || (sameAsFirstId && closingDist <= 1.5)) {
                     const beforeLast = working[working.length - 2];
-                    if (beforeLast.docLen === null && last.docLen !== null) {
-                        beforeLast.docLen = last.docLen;
-                    }
+                    if (beforeLast.docLen === null && last.docLen !== null) beforeLast.docLen = last.docLen;
                     working.pop();
                     mergedCount++;
                 }
             }
 
-            // Bước 2: Nếu phát hiện 2 bảng bị đọc xen kẽ (VD: 1, 18, 2, 19...) hoặc bảng phải bị đọc trước bảng trái,
-            // sắp xếp lại đúng theo số hiệu đỉnh 1 -> N (chỉ thực hiện khi dải ID hợp lệ, không dùng trên bảng đơn có ID nhiễu)
             const withIds = working.filter(p => p.id !== null);
             if (withIds.length >= 8 && withIds.length >= working.length * 0.85) {
                 let largeJumps = 0;
@@ -4156,10 +3496,8 @@ QUY TẮC BẮT BUỘC:
                 const maxId = Math.max(...uniqueIdSet);
                 const minId = Math.min(...uniqueIdSet);
                 for (let i = 1; i < working.length; i++) {
-                    if (working[i].id !== null && working[i - 1].id !== null) {
-                        if (Math.abs(working[i].id - working[i - 1].id) >= 5) {
-                            largeJumps++;
-                        }
+                    if (working[i].id !== null && working[i - 1].id !== null && Math.abs(working[i].id - working[i - 1].id) >= 5) {
+                        largeJumps++;
                     }
                 }
                 const looksLikeCompleteSequence = minId === 1 && maxId <= working.length + 3 && uniqueIdSet.size >= Math.floor(working.length * 0.82);
@@ -4173,7 +3511,6 @@ QUY TẮC BẮT BUỘC:
                 }
             }
 
-            // Bước 3: Gộp các đỉnh trùng lặp liên tiếp (VD: đỉnh 18 ở cuối bảng trái & đầu bảng phải)
             const deduped = [];
             for (const pt of working) {
                 if (deduped.length > 0) {
@@ -4181,12 +3518,8 @@ QUY TẮC BẮT BUỘC:
                     const dist = calcDistance(prev, pt);
                     const sameId = prev.id !== null && pt.id !== null && prev.id === pt.id;
                     if (dist <= 0.12 || (sameId && dist <= 1.5)) {
-                        // Ưu tiên chiều dài cạnh của bản ghi sau (đầu bảng phải chứa cạnh đi tiếp) nếu nó có giá trị
-                        if (pt.docLen !== null && prev.docLen === null) {
-                            prev.docLen = pt.docLen;
-                        } else if (pt.docLen !== null && sameId && prev.id > 1) {
-                            prev.docLen = pt.docLen;
-                        }
+                        if (pt.docLen !== null && prev.docLen === null) prev.docLen = pt.docLen;
+                        else if (pt.docLen !== null && sameId && prev.id > 1) prev.docLen = pt.docLen;
                         mergedCount++;
                         continue;
                     }
@@ -4194,10 +3527,8 @@ QUY TẮC BẮT BUỘC:
                 deduped.push({ ...pt });
             }
 
-            // Bước 4: Kiểm tra lại đỉnh trùng với đỉnh đầu tiên (phòng trường hợp sau khi sắp xếp/gộp vẫn còn dư 1 bản ghi đỉnh 1)
             for (let i = deduped.length - 1; i >= 1; i--) {
-                const first = deduped[0];
-                const cur = deduped[i];
+                const first = deduped[0], cur = deduped[i];
                 const d = calcDistance(first, cur);
                 const sameAsFirstId = first.id !== null && cur.id !== null && first.id === cur.id;
                 if (d <= 0.12 && (sameAsFirstId || i === deduped.length - 1)) {
@@ -4216,14 +3547,6 @@ QUY TẮC BẮT BUỘC:
             };
         }
 
-        /**
-         * Kiểm chứng hình học & tự động sửa lỗi đọc nhầm chữ số (áp dụng cho cả AI Gemini Vision lẫn OCR Offline):
-         * - Pha 1: Phát hiện đỉnh bị nhảy xa bất thường so với trung vị thửa đất (ngưỡng động theo kích thước thửa)
-         *          để khôi phục chữ số đầu bị mất hoặc bị đọc nhầm (VD: 1481304 -> 1488304 hoặc 481304).
-         * - Pha 2: Kiểm tra chéo với cột Chiều dài cạnh (docLen) in trên sổ: nếu đỉnh P[i] làm sai lệch CẢ cạnh vào
-         *          (P[i-1] -> P[i]) LẪN cạnh ra (P[i] -> P[i+1]), thử thay từng chữ số đơn lẻ của X hoặc Y; nếu có đúng
-         *          1 chữ số làm KHỚP ĐỒNG THỜI cả hai cạnh (sai số <= 0.15 m), tự động sửa chính xác tuyệt đối!
-         */
         function verifyAndRepairParcelGeometry(inputPts) {
             if (!inputPts || inputPts.length < 3) {
                 return { points: inputPts || [], repairedCount: 0, checkedEdges: 0, matchedEdges: 0 };
@@ -4237,53 +3560,37 @@ QUY TẮC BẮT BUỘC:
             const medX = sortedX[Math.floor(sortedX.length / 2)];
             const medY = sortedY[Math.floor(sortedY.length / 2)];
 
-            // Tính kích thước cạnh trung vị để đặt ngưỡng sai số động hợp lý cho từng thửa đất
             const edgeDists = [];
-            for (let i = 0; i < pts.length; i++) {
-                edgeDists.push(calcDistance(pts[i], pts[(i + 1) % pts.length]));
-            }
+            for (let i = 0; i < pts.length; i++) edgeDists.push(calcDistance(pts[i], pts[(i + 1) % pts.length]));
             edgeDists.sort((a, b) => a - b);
             const medEdge = edgeDists[Math.floor(edgeDists.length / 2)] || 25;
             const outlierLimit = Math.max(400, Math.min(2500, medEdge * 15));
 
-            // --- PHA 1: Khôi phục đỉnh nhảy xa bất thường do mất/nhầm 1 chữ số đầu ---
             const tryFixOutlierCoord = (val, median, neighborAvg) => {
                 if (Math.abs(val - median) <= outlierLimit) return val;
-
                 const medIntStr = Math.floor(median).toString();
                 const valIntStr = Math.floor(val).toString();
                 const target = neighborAvg !== null ? neighborAvg : median;
 
-                // Trường hợp mất 1 chữ số đầu (VD: 1553422.03 -> 553422.03)
                 if (valIntStr.length === medIntStr.length - 1) {
                     const prepended = parseFloat(medIntStr[0] + val.toFixed(2));
-                    if (Math.abs(prepended - target) <= outlierLimit) {
-                        return Number(prepended.toFixed(2));
-                    }
+                    if (Math.abs(prepended - target) <= outlierLimit) return Number(prepended.toFixed(2));
                 }
-                // Trường hợp dư 1 chữ số đầu do vạch kẻ bảng (VD: 11553422.03 -> 1553422.03)
                 if (valIntStr.length === medIntStr.length + 1) {
                     const stripped = parseFloat(val.toFixed(2).slice(1));
-                    if (Math.abs(stripped - target) <= outlierLimit) {
-                        return Number(stripped.toFixed(2));
-                    }
+                    if (Math.abs(stripped - target) <= outlierLimit) return Number(stripped.toFixed(2));
                 }
 
-                // Thử sửa 1 chữ số trong phần nguyên để kéo đỉnh về sát trung bình 2 đỉnh kề
                 const str = val.toFixed(2);
                 const dotIdx = str.indexOf('.');
-                let bestVal = val;
-                let bestDiff = Math.abs(val - target);
+                let bestVal = val, bestDiff = Math.abs(val - target);
                 for (let i = 0; i < dotIdx; i++) {
                     for (let d = 0; d <= 9; d++) {
                         const ch = String(d);
                         if (ch === str[i]) continue;
                         const cand = parseFloat(str.slice(0, i) + ch + str.slice(i + 1));
                         const diff = Math.abs(cand - target);
-                        if (diff < bestDiff && diff <= outlierLimit) {
-                            bestDiff = diff;
-                            bestVal = cand;
-                        }
+                        if (diff < bestDiff && diff <= outlierLimit) { bestDiff = diff; bestVal = cand; }
                     }
                 }
                 return Number(bestVal.toFixed(2));
@@ -4300,31 +3607,22 @@ QUY TẮC BẮT BUỘC:
                 const fixedX = tryFixOutlierCoord(pts[i].x, medX, avgX);
                 const fixedY = tryFixOutlierCoord(pts[i].y, medY, avgY);
                 if (fixedX !== pts[i].x || fixedY !== pts[i].y) {
-                    pts[i].x = fixedX;
-                    pts[i].y = fixedY;
-                    repairedCount++;
+                    pts[i].x = fixedX; pts[i].y = fixedY; repairedCount++;
                 }
             }
 
-            // --- PHA 2: Kiểm chứng & sửa chính xác 1 chữ số dựa trên CẢ 2 cạnh kề (docLen) ---
             if (pts.length >= 4) {
                 for (let i = 0; i < pts.length; i++) {
                     const prev = pts[(i - 1 + pts.length) % pts.length];
                     const cur = pts[i];
                     const next = pts[(i + 1) % pts.length];
-
-                    const lPrev = prev.docLen;
-                    const lNext = cur.docLen;
+                    const lPrev = prev.docLen, lNext = cur.docLen;
                     if (typeof lPrev !== 'number' || typeof lNext !== 'number') continue;
 
                     const errPrev = Math.abs(calcDistance(prev, cur) - lPrev);
                     const errNext = Math.abs(calcDistance(cur, next) - lNext);
-
-                    // Chỉ sửa khi CẢ cạnh vào lẫn cạnh ra đều lệch đáng kể (> 0.35 m) — dấu hiệu chắc chắn đỉnh i sai số
                     if (errPrev > 0.35 && errNext > 0.35) {
-                        let bestCand = null;
-                        let bestTotalErr = errPrev + errNext;
-
+                        let bestCand = null, bestTotalErr = errPrev + errNext;
                         for (const field of ['x', 'y']) {
                             const origStr = cur[field].toFixed(2);
                             for (let pos = 0; pos < origStr.length; pos++) {
@@ -4343,27 +3641,19 @@ QUY TẮC BẮT BUỘC:
                                 }
                             }
                         }
-
-                        if (bestCand) {
-                            cur[bestCand.field] = bestCand.val;
-                            repairedCount++;
-                        }
+                        if (bestCand) { cur[bestCand.field] = bestCand.val; repairedCount++; }
                     }
                 }
             }
 
-            // Thống kê số cạnh khớp hình học sau khi kiểm chứng
-            let checkedEdges = 0;
-            let matchedEdges = 0;
+            let checkedEdges = 0, matchedEdges = 0;
             for (let i = 0; i < pts.length; i++) {
                 const docLen = pts[i].docLen;
                 if (typeof docLen === 'number' && !isNaN(docLen)) {
                     checkedEdges++;
-                    const d = calcDistance(pts[i], pts[(i + 1) % pts.length]);
-                    if (Math.abs(d - docLen) <= 0.15) matchedEdges++;
+                    if (Math.abs(calcDistance(pts[i], pts[(i + 1) % pts.length]) - docLen) <= 0.15) matchedEdges++;
                 }
             }
-
             return { points: pts, repairedCount, checkedEdges, matchedEdges };
         }
 
@@ -4381,26 +3671,16 @@ QUY TẮC BẮT BUỘC:
             showToast(`Đã tách được ${draftPoints.length} đỉnh từ văn bản${normalized.wasSwapped ? ' (đã tự đảo chuẩn X↔Y)' : ''}!`);
         }
 
-        /**
-         * Hoán đổi thủ công toàn bộ cột X và Y trong bảng đối chiếu
-         */
         function swapDraftXY() {
             if (!draftPoints.length) {
                 showToast("Chưa có tọa độ nào trong bảng để đảo X ↔ Y!");
                 return;
             }
-            draftPoints = draftPoints.map(p => ({
-                ...p,
-                x: p.y,
-                y: p.x
-            }));
+            draftPoints = draftPoints.map(p => ({ ...p, x: p.y, y: p.x }));
             renderDraftTable();
             showToast("Đã hoán đổi toàn bộ giá trị cột X và cột Y!");
         }
 
-        /**
-         * Tự động tính & điền chiều dài các cạnh dựa trên tọa độ X, Y trong bảng đối chiếu
-         */
         function fillCalculatedDraftLengths() {
             if (draftPoints.length < 2) {
                 showToast("Cần ít nhất 2 đỉnh để tính chiều dài cạnh!");
@@ -4437,7 +3717,7 @@ QUY TẮC BẮT BUỘC:
                     if (hasDocLen && diff <= 0.10) {
                         lenHintHtml = `<div class="text-[9px] text-emerald-600 font-semibold mt-0.5">✓ Khớp (${calcLen.toFixed(2)}m)</div>`;
                     } else if (hasDocLen && diff > 0.10) {
-                        lenHintHtml = `<div class="text-[9px] text-amber-600 font-semibold mt-0.5" title="Kiểm tra lại X, Y hoặc chiều dài dòng này">⚠ Tính: ${calcLen.toFixed(2)}m</div>`;
+                        lenHintHtml = `<div class="text-[9px] text-amber-600 font-semibold mt-0.5">⚠ Tính: ${calcLen.toFixed(2)}m</div>`;
                     } else {
                         lenHintHtml = `<div class="text-[9px] text-slate-400 mt-0.5">Tính: ${calcLen.toFixed(2)}m</div>`;
                     }
@@ -4499,16 +3779,12 @@ QUY TẮC BẮT BUỘC:
             renderDraftTable();
         }
 
-        /**
-         * Áp dụng danh sách tọa độ mới từ ảnh lên bản đồ Google Maps chính
-         */
         function applyImportedPoints() {
             const valid = draftPoints.filter(p => !isNaN(p.x) && !isNaN(p.y) && p.x > 0 && p.y > 0);
             if (!valid.length) {
                 showToast("Chưa có tọa độ hợp lệ nào để hiển thị lên bản đồ!");
                 return;
             }
-
             const nameInput = document.getElementById('draftParcelName').value.trim();
             currentParcelName = nameInput || "Thửa mới";
             pointsData = valid.map((p, idx) => ({
